@@ -35,9 +35,10 @@ PAGE = """<!doctype html>
 
 
 def qr(data: str, name: str) -> None:
-    segno.make(data, error="m", micro=False).save(
-        ROOT / "qr" / f"{name}.png", kind="png", scale=12, border=4, dark="#000000", light="#FFFFFF"
-    )
+    code = segno.make(data, error="m", micro=False)
+    code.save(ROOT / "qr" / f"{name}.png", kind="png", scale=12, border=4, dark="#000000", light="#FFFFFF")
+    # Vector copy of the same code, for print (business cards, posters).
+    code.save(ROOT / "qr" / f"{name}.svg", kind="svg", scale=12, border=4, dark="#000000", light="#FFFFFF")
 
 
 def main() -> None:
