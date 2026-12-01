@@ -13,3 +13,4 @@
 
 The QR code encodes only the stable address, so changing a paper's `url` never changes its QR code.
 To add a photo to the card, put a 4:5 portrait at `card/photo.jpg`.
+The "Save contact" button downloads `card/zihan-jin.vcf` (vCard 3.0 with a small embedded photo); update it when contact details change.
