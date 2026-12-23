@@ -11,10 +11,10 @@ In this technical note, we argue—and prove via systematic empirical counterexa
 An isolated static photograph strips away time, action, camera geometry, and causal dynamics. Consequently, maximizing static ImageNet classification actively rewards **destroying spatial geometry and ignoring physical causality** in favor of view-invariant noun clustering.
 By probing five flagship paradigms across four axes of physical world understanding, we uncover a striking inversion:
 
-> **The very models crowned by static ImageNet—`DINOv2-Small` (142M images, `90.0%` ImageNet-100 Top-1), `CLIP ViT-B/32` (400M pairs, `85.0%`), Supervised `ResNet-18` (`54.0%`), and Official `LeJEPA (+SIGReg)` (`30.6%`)—suffer severe spatial and dynamical blind spots:**
-> 1. **Spatial Geometry Erasure on `ImageNet-100`:** Supervised `ImageNet-100` (`R² = -0.001`) and Official `LeJEPA (+SIGReg)` (`R² = -0.066`) **completely erase relative camera shift and scale**; `CLIP` retains barely `+0.048`, and 142M-image `DINOv2-Small` reaches only `+0.117`. A **5-minute scratch `WAE Virtual-Saccade` (zero `SIGReg`, zero EMA)** reaches **`+0.226`**—**nearly 2× `DINOv2` and 4.7× `CLIP`!**
-> 2. **Real 3D Physical Affordance (`LIBERO-Spatial`, 500 MuJoCo Episodes):** A **62-second scratch zero-label `WAE (0-SIGReg)`** reaches **`88.7%` 4-class interaction phase & `88.7%` gripper contact**—**beating 142M-image `DINOv2-Small` (`85.9% / 87.5%`), 400M-pair `CLIP` (`83.0% / 84.7%`), Supervised `ImageNet-100` (`83.7% / 85.5%`), and `Pixel-AE` (`75.5% / 76.6%`)**, while still achieving **`90.9%` Linear / `91.4%` kNN** 10-class static scene classification!
-> 3. **Hidden Physical Laws (`PhysClass-Identical`, Even With Raw Forces Concatenated!):** When visually identical objects obey four hidden physical laws (Light, Heavy, Spring-Tethered, Immovable), 142M `DINOv2` (`41.9%`), 400M `CLIP` (`43.1%`), Supervised `ImageNet-100` (`45.5%`), and `Pixel-AE` (`46.0%`) all stall near chance—even when raw applied forces are concatenated directly into their linear probe—whereas a **46-second scratch `WAE (0-SIGReg)`** achieves **`81.5%` (`+36%–40%` margin)**.
+> **The very models crowned by static ImageNet—`DINOv2-Small` (142M images, `90.0%` ImageNet-100 Top-1), `CLIP ViT-B/32` (400M pairs, `85.0%`), Supervised `ResNet-18` (`54.0%`), and Official `LeJEPA` (`30.6%`)—suffer severe spatial and dynamical blind spots:**
+> 1. **Spatial Geometry Erasure on `ImageNet-100`:** Supervised `ImageNet-100` (`R² = -0.001`) and Official `LeJEPA` (`R² = -0.066`) **completely erase relative camera shift and scale**; `CLIP` retains barely `+0.048`, and 142M-image `DINOv2-Small` reaches only `+0.117`. A **5-minute scratch `WAE Virtual-Saccade` (zero `SIGReg`, zero EMA)** reaches **`+0.226`**—**nearly 2× `DINOv2` and 4.7× `CLIP`!**
+> 2. **Real 3D Physical Affordance (`LIBERO-Spatial`, 500 MuJoCo Episodes):** A **62-second scratch zero-label `WAE (0-SIGReg)`** reaches **`88.7%` 4-class interaction phase & `88.7%` gripper contact**—**beating 142M-image `DINOv2-Small` (`85.9% / 87.5%`), 400M-pair `CLIP` (`83.0% / 84.7%`), Supervised `ImageNet-100` (`83.7% / 85.5%`), Official `LeJEPA` (`80.4% / 83.0%`), and `Pixel-AE` (`75.5% / 76.6%`)**, while still achieving **`90.9%` Linear / `91.4%` kNN** 10-class static scene classification!
+> 3. **Hidden Physical Laws (`PhysClass-Identical`, Even With Raw Forces Concatenated!):** When visually identical objects obey four hidden physical laws (Light, Heavy, Spring-Tethered, Immovable), 142M `DINOv2` (`41.9%`), Official `LeJEPA` (`42.8%`), 400M `CLIP` (`43.1%`), Supervised `ImageNet-100` (`45.5%`), and `Pixel-AE` (`46.0%`) all stall near chance—even when raw applied forces are concatenated directly into their linear probe—whereas a **46-second scratch `WAE (0-SIGReg)`** achieves **`81.5%` (`+36%–40%` margin)**.
 
 ---
 
@@ -31,7 +31,7 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 | **Meta `DINOv2-Small`** (142M images) | **`90.00%`** (`89.76%`) | `+0.117` | `91.5%` | `85.9%` / `87.5%` | `41.9%` |
 | **OpenAI `CLIP ViT-B/32`** (400M pairs) | `85.04%` (`77.64%`) | `+0.048` | `89.4%` | `83.0%` / `84.7%` | `43.1%` |
 | **`Supervised ResNet-18`** (IN-100 Labels) | `54.04%` (`49.86%`) | **`-0.001`** (Erased) | `91.8%` | `83.7%` / `85.5%` | `45.5%` |
-| **Official `LeJEPA (+SIGReg)`** (IN-100) | `30.64%` (`21.06%`) | **`-0.066`** (Negative!) | — | — | — |
+| **Official `LeJEPA`** (IN-100) | `30.64%` (`21.06%`) | **`-0.066`** (Negative!) | `90.9%` | `80.4%` / `83.0%` | `42.8%` |
 | **`Pixel Autoencoder`** (64-D Scratch) | — | — | **`92.3%`** | `75.5%` / `76.6%` | `46.0%` |
 | **`WAE (Ours, 0-SIGReg)`** (46s–5m Scratch) | `25.58%` (`11.18%`) | **`+0.226` (#1 — 2× DINOv2!)** | `90.9%` (`91.4%` kNN) | **`88.7%` / `88.7%` (#1!)** | **`81.5%` (#1, +39.6%!)** |
 
@@ -59,20 +59,24 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 
 ## 3. Controlled Causal Ablations: Why Genuine Physical Interaction Matters (`LIBERO` & `PhysClass`)
 
-To verify that both emergent scene recognition and physical-law discovery truly come from **genuine action–vision causality**—rather than arbitrary network features or regularization alone—we run 6 strictly matched models sharing an identical 64-D `SpatialConvEncoder` (zero class labels, zero augmentations, zero EMA):
+To verify that both emergent scene recognition and physical-law discovery truly come from **action-anchored causality**—rather than standard forward world modeling, regularization, or pixel reconstruction alone—we compare **7 strictly matched models** sharing an identical 64-D `SpatialConvEncoder` (zero class labels, zero augmentations, zero EMA), including **Official `LeWM`** (verbatim `ARPredictor` + `Embedder` + `SIGReg`, $\lambda{=}0.09$):
 
 | Model (Identical 64-D Encoder, Zero Labels) | **`LIBERO`** 10-Class Scene (Lin / kNN) | **`LIBERO`** 4-Phase / Gripper / EE $R^2$ | **`LIBERO`** EffRank | **`PhysClass-Coupled`** 1-Frame Shape | **`PhysClass-Identical`** 4-Class Physics (Lin / kNN) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`WAE (Ours, 0-SIGReg)`** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / `+0.825` | **`16.7`** | **`51.8%`** (+10% vs `SIGReg`) | **`81.5%` / `75.2%`** |
+| **`WAE (Ours, 0-SIGReg)`** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / `+0.825` | **`16.7`** | **`51.8%`** (+10% vs `WAE+SIGReg`) | **`81.5%` / `75.2%`** |
 | `WAE + SIGReg` ($\lambda{=}0.1$) | `93.0%` / `93.2%` | `88.7%` / `87.5%` / `+0.894` | `33.1` | `41.8%` | `92.1%` / `75.0%` |
+| **Official `LeWM`** (Forward AR + `SIGReg`) | `63.2%` / `60.5%` | `61.1%` / `65.5%` / `+0.565` | `44.5` | `29.4%` | `30.6%` / `42.4%` |
 | `Pixel Autoencoder` | `92.3%` / `90.2%` | `75.5%` / `76.6%` / `+0.813` | `41.9` | `97.0%` | `46.0%` / `61.8%` |
 | `Vis-Only` (0-SIGReg) | `80.6%` / `81.9%` | `67.7%` / `73.8%` / `+0.264` | `4.2` | `35.9%` | `42.2%` / `47.9%` |
 | `WAE Shuffled-Action` (Neg. Ctrl) | `80.6%` / `79.7%` | `67.6%` / `72.3%` / `+0.297` | `7.3` | `29.1%` | `30.1%` / `46.1%` |
 | `Random Encoder` (Floor) | `73.3%` / `72.5%` | `65.8%` / `71.0%` / `+0.524` | `34.7` | `34.0%` | `43.5%` / `49.6%` |
 
-![Controlled 6-Model Causal Ablation on LIBERO-Spatial and PhysClass](assets/fig_emergent_visual_classification.png)
+![Controlled 7-Model Causal Ablation on LIBERO-Spatial and PhysClass (Including Official LeWM)](assets/fig_emergent_visual_classification.png)
 
-Breaking true action–vision correspondence (`Vis-Only` and `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), slashes physical affordance accuracy by `-21%`, and erases both emergent shape classification (`51.8% -> 29.1%`) and hidden-physics classification (`81.5% -> 30.1%`).
+Three sharp causal findings emerge from this 7-model ablation:
+1. **Why does Official `LeWM` collapse under distractor backgrounds and subtle contact (`63.2%` scene, `61.1%` phase, `30.6%` hidden physics)?** Pure forward-only prediction paired with isotropic `SIGReg` falls straight into the **static-background slow-feature shortcut**: `SIGReg` inflates the latent space to `EffRank = 44.5` with high-rank static background variance, letting `z_{t+1} ≈ z_t` hit near-zero forward MSE (`0.004`) while ignoring actions (`PhysClass-Identical = 30.6%`, matching `WAE Shuffled-Action 30.1%`). Adding bidirectional action anchoring (`WAE`, zero `SIGReg`) breaks this shortcut completely—cutting effective rank nearly 3× (`44.5 -> 16.7`) while jumping `+27.7%` on `LIBERO` scenes, `+27.6%` on interaction phase, and `+50.9%` on hidden physics.
+2. **Why is `Pixel Autoencoder` so high on static columns (`92.3%` scene, `97.0%` shape) yet weak on physics?** Pixel reconstruction acts as an image compressor: it spends `2.5×` more latent dimensions (`EffRank = 41.9` vs. `WAE 16.7`) memorizing raw background and contour pixels, making static appearance trivial to read out—yet the moment the task requires **physical interaction** (`75.5% / 76.6%` vs. `WAE 88.7% / 88.7%`) or **hidden dynamical laws** (`46.0%` vs. `WAE 81.5%`), pixel memorization collapses.
+3. **Why is true action–vision correspondence causally necessary?** Breaking action–vision alignment (`Vis-Only` and `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), slashes physical affordance accuracy by `-21%`, and erases both emergent shape (`51.8% -> 29.1%`) and hidden-physics (`81.5% -> 30.1%`) classification.
 
 ---
 
