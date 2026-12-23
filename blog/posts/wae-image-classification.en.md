@@ -13,8 +13,8 @@ By probing five flagship paradigms across four axes of physical world understand
 
 > **The very models crowned by static ImageNet—`DINOv2-Small` (142M images, `90.0%` ImageNet-100 Top-1), `CLIP ViT-B/32` (400M pairs, `85.0%`), Supervised `ResNet-18` (`54.0%`), and Official `LeJEPA` (`30.6%`)—suffer severe spatial and dynamical blind spots:**
 > 1. **Spatial Geometry Erasure on `ImageNet-100`:** Supervised `ImageNet-100` (`R² = -0.001`) and Official `LeJEPA` (`R² = -0.066`) **completely erase relative camera shift and scale**; `CLIP` retains barely `+0.048`, and 142M-image `DINOv2-Small` reaches only `+0.117`. Our **5-minute scratch `11.2M`-param `ResNet-18` `WAE Virtual-Saccade` (zero `SIGReg`, zero EMA)** reaches **`+0.226`**—**nearly 2× `DINOv2` and 4.7× `CLIP`!**
-> 2. **Real 3D Physical Affordance (`LIBERO-Spatial`, 500 MuJoCo Episodes):** Our **62-second scratch `1.08M`-param tiny `WAE` (`0.87M` encoder, zero labels, zero `SIGReg`)** reaches **`88.7%` 4-class interaction phase & `88.7%` gripper contact**—**beating 142M-image `DINOv2-Small` (`85.9% / 87.5%`), 400M-pair `CLIP` (`83.0% / 84.7%`), Supervised `ImageNet-100` (`83.7% / 85.5%`), Official `LeJEPA` (`80.4% / 83.0%`), and `Pixel-AE` (`75.5% / 76.6%`)**, while still achieving **`90.9%` Linear / `91.4%` kNN** 10-class static scene classification!
-> 3. **Hidden Physical Laws (`PhysClass-Identical`, Even With Raw Forces Concatenated!):** When visually identical objects obey four hidden physical laws (Light, Heavy, Spring-Tethered, Immovable), 142M `DINOv2` (`41.9%`), Official `LeJEPA` (`42.8%`), 400M `CLIP` (`43.1%`), Supervised `ImageNet-100` (`45.5%`), and `Pixel-AE` (`46.0%`) all stall near chance—even when raw applied forces are concatenated directly into their linear probe—whereas our **46-second scratch `1.08M`-param tiny `WAE` (`0.87M` encoder, zero `SIGReg`)** achieves **`81.5%` (`+36%–40%` margin)**.
+> 2. **Real 3D Physical Affordance (`LIBERO-Spatial`, 500 MuJoCo Episodes):** Our **62-second scratch `1.08M`-param tiny `WAE` (`0.87M` encoder, zero labels, zero `SIGReg`)** reaches **`88.7%` 4-class interaction phase & `88.7%` gripper contact**—**beating 142M-image `DINOv2-Small` (`85.9% / 87.5%`), 400M-pair `CLIP` (`83.0% / 84.7%`), Supervised `ImageNet-100` (`83.7% / 85.5%`), Official `LeJEPA` (`80.4% / 83.0%`), `Pixel-AE` (`75.5% / 76.6%`), and dynamic-trained Official `LeWM` (`61.1% / 65.5%`)**, while still achieving **`90.9%` Linear / `91.4%` kNN** 10-class static scene classification!
+> 3. **Hidden Physical Laws (`PhysClass-Identical`, Even With Raw Forces Concatenated!):** When visually identical objects obey four hidden physical laws (Light, Heavy, Spring-Tethered, Immovable), 142M `DINOv2` (`41.9%`), Official `LeJEPA` (`42.8%`), 400M `CLIP` (`43.1%`), Supervised `ImageNet-100` (`45.5%`), `Pixel-AE` (`46.0%`), and even dynamic-trained Official `LeWM` (`30.6%`) all stall near chance—whereas our **46-second scratch `1.08M`-param tiny `WAE` (`0.87M` encoder, zero `SIGReg`)** achieves **`81.5%` (`+36%–51%` margin)**.
 
 ---
 
@@ -31,8 +31,9 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 | **Meta `DINOv2-Small`** (142M images) | **`90.00%`** (`89.76%`) | `+0.117` | `91.5%` | `85.9%` / `87.5%` | `41.9%` |
 | **OpenAI `CLIP ViT-B/32`** (400M pairs) | `85.04%` (`77.64%`) | `+0.048` | `89.4%` | `83.0%` / `84.7%` | `43.1%` |
 | **`Supervised ResNet-18`** (IN-100 Labels) | `54.04%` (`49.86%`) | **`-0.001`** (Erased) | `91.8%` | `83.7%` / `85.5%` | `45.5%` |
-| **Official `LeJEPA`** (IN-100) | `30.64%` (`21.06%`) | **`-0.066`** (Negative!) | `90.9%` | `80.4%` / `83.0%` | `42.8%` |
-| **`Pixel Autoencoder`** (64-D Scratch) | — | — | **`92.3%`** | `75.5%` / `76.6%` | `46.0%` |
+| **Official `LeJEPA`** (`11.2M` R18, IN-100) | `30.64%` (`21.06%`) | **`-0.066`** (Negative!) | `90.9%` | `80.4%` / `83.0%` | `42.8%` |
+| **Official `LeWM`** (`1.19M` Scratch, Dynamic Fwd+SIG) | — | — | `63.2%` | `61.1%` / `65.5%` | `30.6%` |
+| **`Pixel Autoencoder`** (`1.33M` Scratch, 64-D) | — | — | **`92.3%`** | `75.5%` / `76.6%` | `46.0%` |
 | **`WAE (Ours, 0-SIGReg)`** (`11.2M` R18 on IN-100; **`1.08M` total / `0.87M` enc** on LIBERO/Phys) | `25.58%` (`11.18%`) | **`+0.226` (#1 — 2× DINOv2!)** | `90.9%` (`91.4%` kNN) | **`88.7%` / `88.7%` (#1!)** | **`81.5%` (#1, +39.6%!)** |
 
 ![Main Counterexample: High Static ImageNet Accuracy Does Not Mean a Model Can Learn a Good World Representation Space](assets/fig_imagenet_counterexample.png)
