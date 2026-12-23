@@ -12,13 +12,13 @@ An isolated static photograph strips away time, action, camera geometry, and cau
 By probing five flagship paradigms across four axes of physical world understanding, we uncover a striking inversion:
 
 > **The very models crowned by static ImageNet—`DINOv2-Small` (142M images, `90.0%` ImageNet-100 Top-1), `CLIP ViT-B/32` (400M pairs, `85.0%`), Supervised `ResNet-18` (`54.0%`), and Official `LeJEPA` (`30.6%`)—suffer severe spatial and dynamical blind spots:**
-> 1. **Spatial Geometry Erasure on `ImageNet-100`:** Supervised `ImageNet-100` (`R² = -0.001`) and Official `LeJEPA` (`R² = -0.066`) **completely erase relative camera shift and scale**; `CLIP` retains barely `+0.048`, and 142M-image `DINOv2-Small` reaches only `+0.117`. A **5-minute scratch `WAE Virtual-Saccade` (zero `SIGReg`, zero EMA)** reaches **`+0.226`**—**nearly 2× `DINOv2` and 4.7× `CLIP`!**
-> 2. **Real 3D Physical Affordance (`LIBERO-Spatial`, 500 MuJoCo Episodes):** A **62-second scratch zero-label `WAE (0-SIGReg)`** reaches **`88.7%` 4-class interaction phase & `88.7%` gripper contact**—**beating 142M-image `DINOv2-Small` (`85.9% / 87.5%`), 400M-pair `CLIP` (`83.0% / 84.7%`), Supervised `ImageNet-100` (`83.7% / 85.5%`), Official `LeJEPA` (`80.4% / 83.0%`), and `Pixel-AE` (`75.5% / 76.6%`)**, while still achieving **`90.9%` Linear / `91.4%` kNN** 10-class static scene classification!
-> 3. **Hidden Physical Laws (`PhysClass-Identical`, Even With Raw Forces Concatenated!):** When visually identical objects obey four hidden physical laws (Light, Heavy, Spring-Tethered, Immovable), 142M `DINOv2` (`41.9%`), Official `LeJEPA` (`42.8%`), 400M `CLIP` (`43.1%`), Supervised `ImageNet-100` (`45.5%`), and `Pixel-AE` (`46.0%`) all stall near chance—even when raw applied forces are concatenated directly into their linear probe—whereas a **46-second scratch `WAE (0-SIGReg)`** achieves **`81.5%` (`+36%–40%` margin)**.
+> 1. **Spatial Geometry Erasure on `ImageNet-100`:** Supervised `ImageNet-100` (`R² = -0.001`) and Official `LeJEPA` (`R² = -0.066`) **completely erase relative camera shift and scale**; `CLIP` retains barely `+0.048`, and 142M-image `DINOv2-Small` reaches only `+0.117`. Our **5-minute scratch `11.2M`-param `ResNet-18` `WAE Virtual-Saccade` (zero `SIGReg`, zero EMA)** reaches **`+0.226`**—**nearly 2× `DINOv2` and 4.7× `CLIP`!**
+> 2. **Real 3D Physical Affordance (`LIBERO-Spatial`, 500 MuJoCo Episodes):** Our **62-second scratch `1.08M`-param tiny `WAE` (`0.87M` encoder, zero labels, zero `SIGReg`)** reaches **`88.7%` 4-class interaction phase & `88.7%` gripper contact**—**beating 142M-image `DINOv2-Small` (`85.9% / 87.5%`), 400M-pair `CLIP` (`83.0% / 84.7%`), Supervised `ImageNet-100` (`83.7% / 85.5%`), Official `LeJEPA` (`80.4% / 83.0%`), and `Pixel-AE` (`75.5% / 76.6%`)**, while still achieving **`90.9%` Linear / `91.4%` kNN** 10-class static scene classification!
+> 3. **Hidden Physical Laws (`PhysClass-Identical`, Even With Raw Forces Concatenated!):** When visually identical objects obey four hidden physical laws (Light, Heavy, Spring-Tethered, Immovable), 142M `DINOv2` (`41.9%`), Official `LeJEPA` (`42.8%`), 400M `CLIP` (`43.1%`), Supervised `ImageNet-100` (`45.5%`), and `Pixel-AE` (`46.0%`) all stall near chance—even when raw applied forces are concatenated directly into their linear probe—whereas our **46-second scratch `1.08M`-param tiny `WAE` (`0.87M` encoder, zero `SIGReg`)** achieves **`81.5%` (`+36%–40%` margin)**.
 
 ---
 
-## 1. Main Counterexample Benchmark: Static ImageNet Titans vs. Scratch Zero-`SIGReg` WAE
+## 1. Main Counterexample Benchmark: Static ImageNet Titans vs. Our Tiny Zero-`SIGReg` WAE (`1.08M` / `11.2M`)
 
 All models are evaluated strictly **frozen** across the exact same held-out splits:
 - **Axis 1 (`ImageNet-100` Static Top-1 & kNN-20):** 100 real ImageNet classes, 50,000 balanced train / 5,000 official validation images (`224×224` native resolution for `DINOv2` & `CLIP`; `64×64` matched `ResNet-18` 20 epochs for `Supervised`, `LeJEPA`, and `WAE`).
@@ -33,18 +33,18 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 | **`Supervised ResNet-18`** (IN-100 Labels) | `54.04%` (`49.86%`) | **`-0.001`** (Erased) | `91.8%` | `83.7%` / `85.5%` | `45.5%` |
 | **Official `LeJEPA`** (IN-100) | `30.64%` (`21.06%`) | **`-0.066`** (Negative!) | `90.9%` | `80.4%` / `83.0%` | `42.8%` |
 | **`Pixel Autoencoder`** (64-D Scratch) | — | — | **`92.3%`** | `75.5%` / `76.6%` | `46.0%` |
-| **`WAE (Ours, 0-SIGReg)`** (46s–5m Scratch) | `25.58%` (`11.18%`) | **`+0.226` (#1 — 2× DINOv2!)** | `90.9%` (`91.4%` kNN) | **`88.7%` / `88.7%` (#1!)** | **`81.5%` (#1, +39.6%!)** |
+| **`WAE (Ours, 0-SIGReg)`** (`11.2M` R18 on IN-100; **`1.08M` total / `0.87M` enc** on LIBERO/Phys) | `25.58%` (`11.18%`) | **`+0.226` (#1 — 2× DINOv2!)** | `90.9%` (`91.4%` kNN) | **`88.7%` / `88.7%` (#1!)** | **`81.5%` (#1, +39.6%!)** |
 
 ![Main Counterexample: High Static ImageNet Accuracy Does Not Mean a Model Can Learn a Good World Representation Space](assets/fig_imagenet_counterexample.png)
 
-*(Honest scope note: on single-frame static 3D end-effector coordinate regression in `LIBERO`, `224×224` high-resolution static templates such as `DINOv2` (`0.963`) and `Supervised` (`0.955`) localize visible robot-arm pixels slightly more finely than `64×64` scratch `WAE` (`0.825`); yet the moment the query shifts to **physical interaction phase**, **gripper contact**, **relative camera geometry**, or **hidden physical laws**, zero-label scratch `WAE` decisively overtakes every 142M–400M static giant.)*
+*(Honest scope note: on single-frame static 3D end-effector coordinate regression in `LIBERO`, `224×224` high-resolution static templates such as `DINOv2` (`0.963`) and `Supervised` (`0.955`) localize visible robot-arm pixels slightly more finely than our `64×64` `0.87M`-param scratch `WAE` encoder (`0.825`); yet the moment the query shifts to **physical interaction phase**, **gripper contact**, **relative camera geometry**, or **hidden physical laws**, our tiny zero-label scratch `WAE` (`1.08M` total on LIBERO/Phys; `11.2M` `ResNet-18` on IN-100) decisively overtakes every 142M–400M static giant.)*
 
 ---
 
 ## 2. Why Does Static ImageNet Mislead Representation Evaluation? Four Root Causes
 
 1. **View Invariance Actively Destroys Spatial Geometry (Axis 2):**  
-   Standard static SSL (`LeJEPA`, `DINO`, `SimCLR`) discards relative crop coordinates and pulls multi-scale crops of the same image toward a single point. Supervised ImageNet goes even further, collapsing all viewpoints of a class into one logit direction. As Axis 2 proves directly, pushing static `ImageNet-100` Top-1 from `25.6% -> 30.6% -> 54.0%` drives relative spatial geometry down to **`-0.066` (`LeJEPA`)** and **`-0.001` (`Supervised`)**. Even 142M-image `DINOv2` (`+0.117`) and 400M-pair `CLIP` (`+0.048`) trail a 5-minute scratch `WAE Virtual-Saccade` (`+0.226`).
+   Standard static SSL (`LeJEPA`, `DINO`, `SimCLR`) discards relative crop coordinates and pulls multi-scale crops of the same image toward a single point. Supervised ImageNet goes even further, collapsing all viewpoints of a class into one logit direction. As Axis 2 proves directly, pushing static `ImageNet-100` Top-1 from `25.6% -> 30.6% -> 54.0%` drives relative spatial geometry down to **`-0.066` (`LeJEPA`)** and **`-0.001` (`Supervised`)**. Even 142M-image `DINOv2` (`+0.117`) and 400M-pair `CLIP` (`+0.048`) trail our 5-minute scratch `11.2M`-param `WAE Virtual-Saccade` (`+0.226`).
 2. **Static Probing Cannot Detect Topological Folding or Uncontrollable Manifolds:**  
    As shown in our companion WAE preprint ([Jin, 2026](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)), isotropic Gaussian regularization (`SIGReg`) can score `0.911` on static linear position probing in non-convex `TwoRoom` navigation while inflating effective rank (`4.7 -> 84.5`), folding across solid walls (`0.07% -> 10.11%`), destroying inverse dynamics (`Inv R² = -0.079`), and collapsing one-shot control (`89.3% -> 27.3%`). High static linear probe accuracy routinely masks broken latent topology.
 3. **Static Snapshots Are Information-Theoretically Blind to Dynamics (Axes 3 & 4):**  
@@ -59,11 +59,11 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 
 ## 3. Controlled Causal Ablations: Why Genuine Physical Interaction Matters (`LIBERO` & `PhysClass`)
 
-To verify that both emergent scene recognition and physical-law discovery truly come from **action-anchored causality**—rather than standard forward world modeling, regularization, or pixel reconstruction alone—we compare **7 strictly matched models** sharing an identical 64-D `SpatialConvEncoder` (zero class labels, zero augmentations, zero EMA), including **Official `LeWM`** (verbatim `ARPredictor` + `Embedder` + `SIGReg`, $\lambda{=}0.09$):
+To verify that both emergent scene recognition and physical-law discovery truly come from **action-anchored causality**—rather than standard forward world modeling, regularization, or pixel reconstruction alone—we compare **7 strictly matched small models** sharing an identical **`0.87M`-param** 64-D `SpatialConvEncoder` (`1.08M` total params for `WAE`, zero class labels, zero augmentations, zero EMA), including **Official `LeWM`** (`1.19M` total, verbatim `ARPredictor` + `Embedder` + `SIGReg`, $\lambda{=}0.09$):
 
 | Model (Identical 64-D Encoder, Zero Labels) | **`LIBERO`** 10-Class Scene (Lin / kNN) | **`LIBERO`** 4-Phase / Gripper / EE $R^2$ | **`LIBERO`** EffRank | **`PhysClass-Coupled`** 1-Frame Shape | **`PhysClass-Identical`** 4-Class Physics (Lin / kNN) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`WAE (Ours, 0-SIGReg)`** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / `+0.825` | **`16.7`** | **`51.8%`** (+10% vs `WAE+SIGReg`) | **`81.5%` / `75.2%`** |
+| **`WAE (Ours, 0-SIGReg, 1.08M)`** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / `+0.825` | **`16.7`** | **`51.8%`** (+10% vs `WAE+SIGReg`) | **`81.5%` / `75.2%`** |
 | `WAE + SIGReg` ($\lambda{=}0.1$) | `93.0%` / `93.2%` | `88.7%` / `87.5%` / `+0.894` | `33.1` | `41.8%` | `92.1%` / `75.0%` |
 | **Official `LeWM`** (Forward AR + `SIGReg`) | `63.2%` / `60.5%` | `61.1%` / `65.5%` / `+0.565` | `44.5` | `29.4%` | `30.6%` / `42.4%` |
 | `Pixel Autoencoder` | `92.3%` / `90.2%` | `75.5%` / `76.6%` / `+0.813` | `41.9` | `97.0%` | `46.0%` / `61.8%` |

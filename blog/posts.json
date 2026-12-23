@@ -16,8 +16,8 @@
       "zh": "横跨 DINOv2（1.42 亿图）、CLIP（4 亿图文对）、有监督 ImageNet、LeJEPA 与世界锚定编码器（WAE）的系统性实证反证"
     },
     "summary": {
-      "en": "Systematic counterexamples across DINOv2, CLIP, Supervised ImageNet, LeJEPA, and scratch zero-SIGReg WAE showing how static view-invariant noun clustering erases spatial geometry and physical causality—while action-anchored representations recover both classification and physical laws.",
-      "zh": "横跨 DINOv2、CLIP、有监督 ImageNet、LeJEPA 与零 SIGReg 的 WAE 的系统实证反证：静态视角不变名词聚类会主动抹平空间几何与物理因果，而锚定真实交互的表征能同时涌现物体分类与物理规律。"
+      "en": "Systematic counterexamples across DINOv2 (142M images), CLIP (400M pairs), Supervised ImageNet, LeJEPA, Official LeWM, and our tiny scratch zero-SIGReg WAE (1.08M total / 0.87M encoder on LIBERO & PhysClass; 11.2M ResNet-18 on IN-100), showing how static view-invariant clustering erases spatial geometry and physical causality.",
+      "zh": "横跨 DINOv2（1.42 亿图）、CLIP（4 亿对）、有监督 ImageNet、LeJEPA、官方 LeWM 与我们仅 1.08M（0.87M 编码器）/ 11.2M 参数的零 SIGReg 小模型 WAE 的系统反证：静态视角不变聚类会抹平空间几何与物理因果，而动作锚定能同时涌现分类与物理规律。"
     },
     "tags": {
       "en": ["World Models", "Representation Learning", "ImageNet Counterexample", "WAE"],
