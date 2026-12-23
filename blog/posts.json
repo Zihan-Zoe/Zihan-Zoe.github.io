@@ -16,8 +16,8 @@
       "zh": "横跨 DINOv2（1.42 亿图）、CLIP（4 亿图文对）、有监督 ImageNet、LeJEPA 与世界锚定编码器（WAE）的系统性实证反证"
     },
     "summary": {
-      "en": "Systematic counterexamples across DINOv2 (142M images), CLIP (400M pairs), Supervised ImageNet, LeJEPA, Official LeWM, and our tiny scratch zero-SIGReg WAE (1.08M total / 0.87M encoder on LIBERO & PhysClass; 11.2M ResNet-18 on IN-100), showing how static view-invariant clustering erases spatial geometry and physical causality.",
-      "zh": "横跨 DINOv2（1.42 亿图）、CLIP（4 亿对）、有监督 ImageNet、LeJEPA、官方 LeWM 与我们仅 1.08M（0.87M 编码器）/ 11.2M 参数的零 SIGReg 小模型 WAE 的系统反证：静态视角不变聚类会抹平空间几何与物理因果，而动作锚定能同时涌现分类与物理规律。"
+      "en": "Organized around three structural failures—spatial geometry erasure, topological folding blind spots of static linear probes, and a unifying external-anchoring view across SimCLR, CLIP, LeJEPA, LeWM, and our small scratch WAE.",
+      "zh": "围绕“静态正则破坏空间几何 → 静态 Linear Probe 测不出拓扑折叠与不可控流形 → 外部锚定的统一理论视角”三条主线，系统对照 DINOv2、CLIP、LeJEPA、官方 LeWM 与我们的轻量小模型 WAE。"
     },
     "tags": {
       "en": ["World Models", "Representation Learning", "ImageNet Counterexample", "WAE"],
