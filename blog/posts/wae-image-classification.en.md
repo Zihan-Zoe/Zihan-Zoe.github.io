@@ -97,7 +97,7 @@ Viewing representation learning through the physical transition $x_{t+1} = F(x_t
 | **`LeJEPA` / `DINO`** | None (static multi-crop) | Yes (`SIGReg` / EMA) | View-invariant object clusters | Erases spatial geometry & dynamics |
 | **Instance Disc. / `SimCLR`** | Discrete Image ID | Negatives / temp | Instance separation | No continuous spatial or physical metric |
 | **`CLIP`** | Natural Language | **No** | Strong semantic nouns (`85.0%`) | Captions omit 3D motion & force laws (`+0.048` geom, `43.1%` physics) |
-| **`WAE` (Ours)** | Physical Interventions / Camera Motion | **No ($\lambda_{\mathrm{reg}} \equiv 0$)** | Compact geometry (`+0.226`), scenes (`90.9%`), affordances (`88.7%`), hidden laws (`81.5%`) | Requires interactive / dynamic observation |
+| **`WAE` (Ours)** | Physical Interventions | **No ($\lambda_{\mathrm{reg}} \equiv 0$)** | Compact geometry (`+0.226`), scenes (`90.9%`), affordances (`88.7%`), hidden laws (`81.5%`) | Requires interactive / dynamic observation |
 
 Notice in particular that **`CLIP` is naturally a language-anchored encoder**: because text embeddings sit outside the visual encoder's parameter space as an immutable external target, `CLIP` prevents visual collapse without `SIGReg` or EMA teachers—the exact same anti-collapse principle that powers `WAE`. The difference lies in what information the anchor carries: language anchors semantic nouns, whereas **physical actions anchor geometry, affordances, and causal dynamics**—out of which object categories emerge naturally as a consequence of how objects behave under interaction.
 
