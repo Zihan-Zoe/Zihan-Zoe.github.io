@@ -68,8 +68,8 @@ To isolate causality cleanly, we compare **7 matched small models** sharing the 
 
 | Model (Identical `0.87M` 64-D Encoder, Zero Labels) | **`LIBERO`** 10-Class Scene (Lin / kNN) | **`LIBERO`** 4-Phase / Gripper / EE $R^2$ | **`LIBERO`** EffRank | **`PhysClass-Coupled`** 1-Frame Shape | **`PhysClass-Identical`** 4-Class Physics (Lin / kNN) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`WAE` (Ours, 0-`SIGReg`)** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / `+0.825` | **`16.7`** | **`51.8%`** (+10% vs `WAE+SIGReg`) | **`81.5%` / `75.2%`** |
-| `WAE + SIGReg` ($\lambda{=}0.1$) | `93.0%` / `93.2%` | `88.7%` / `87.5%` / `+0.894` | `33.1` | `41.8%` | `92.1%` / `75.0%` |
+| **`WAE` (Ours, 0-`SIGReg`)** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / **`+0.825`** | **`16.7`** | **`51.8%`** (+22.7% vs `WAE+SIGReg`) | **`81.5%` / `75.2%`** |
+| `WAE + Official SIGReg` ($\lambda{=}0.09$) | `90.8%` / `90.7%` | `88.0%` / `87.3%` / `+0.824` | `49.2` | `29.1%` | `39.0%` / `44.2%` |
 | **Official `LeWM`** (Forward AR + `SIGReg`) | `80.2%` / `57.5%` | `64.9%` / `70.5%` / `+0.649` | `8.4` (`20.1` emb) | `36.0%` | `40.0%` / `46.0%` |
 | `Pixel Autoencoder` | `92.3%` / `90.2%` | `75.5%` / `76.6%` / `+0.813` | `41.9` | `97.0%` | `46.0%` / `61.8%` |
 | `Vis-Only` (0-`SIGReg`) | `80.6%` / `81.9%` | `67.7%` / `73.8%` / `+0.264` | `4.2` | `35.9%` | `42.2%` / `47.9%` |
@@ -78,10 +78,11 @@ To isolate causality cleanly, we compare **7 matched small models** sharing the 
 
 ![Controlled 7-Model Causal Ablation on LIBERO-Spatial and PhysClass (Including Faithful Official LeWM)](assets/fig_emergent_visual_classification.png)
 
-Three sharp causal lessons follow directly from Table 2:
-1. **Forward-only world models + `SIGReg` (`Official LeWM`) still suffer slow-feature action blindness:** Even with official `BatchNorm1d` `projector` and `pred_proj` properly included, forward MSE (`0.006`) is easily minimized by slow, action-insensitive features (`z_{t+1} ≈ z_t`). `LeWM` trails `WAE` by `-10.7%` Lin / `-33.9%` kNN on `LIBERO` scenes, `-23.8%` on interaction phase, `-15.8%` on emergent shape, and `-41.5%` on hidden physics.
-2. **Static pixel memorization (`Pixel Autoencoder`, a standard pixel-reconstruction autoencoder with no actions or time) is not physical understanding:** Pixel reconstruction acts as an image compressor—spending `2.5×` more effective rank (`41.9` vs. `WAE 16.7`, where `LIBERO-Spatial`'s true physical state is ~10–15 DoF for the 7-DoF arm, gripper, and manipulated objects) memorizing raw background and contour pixels. That inflates static scores (`92.3%` scene, `97.0%` shape), yet collapses on physical interaction (`75.5% / 76.6%`) and hidden physics (`46.0%`).
-3. **Genuine action–vision correspondence is causally essential:** Breaking action alignment (`Vis-Only` or `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), cuts affordance phase by `-21%`, and erases both emergent shape (`51.8% -> 29.1%`) and hidden physics (`81.5% -> 30.1%`).
+Four sharp causal lessons follow directly from Table 2:
+1. **Adding Official `SIGReg` directly onto `WAE` hurts every single metric and wrecks physical discovery:** Under an exact single-variable toggle (`+ 0.09 × Official SIGReg` with identical Phase 1/2 schedule), effective rank triples from `16.7 -> 49.2` (filling the latent space with isotropic distractor noise), `LIBERO` drops across all five metrics (`90.8% / 90.7%`, `88.0% / 87.3%`), distractor-background shape emergence plunges **`-22.7%`** (`51.8% -> 29.1%`), and hidden-physics discovery plunges **`-42.5%`** (`81.5% -> 39.0%`).
+2. **Forward-only world models + `SIGReg` (`Official LeWM`) suffer slow-feature action blindness:** Even with official `BatchNorm1d` `projector` and `pred_proj` properly included, forward MSE (`0.006`) is easily minimized by slow, action-insensitive features (`z_{t+1} ≈ z_t`). `LeWM` trails `WAE` by `-10.7%` Lin / `-33.9%` kNN on `LIBERO` scenes, `-23.8%` on interaction phase, `-15.8%` on emergent shape, and `-41.5%` on hidden physics.
+3. **Static pixel memorization (`Pixel Autoencoder`, a standard pixel-reconstruction autoencoder with no actions or time) is not physical understanding:** Pixel reconstruction acts as an image compressor—spending `2.5×` more effective rank (`41.9` vs. `WAE 16.7`, where `LIBERO-Spatial`'s true physical state is ~10–15 DoF for the 7-DoF arm, gripper, and manipulated objects) memorizing raw background and contour pixels. That inflates static scores (`92.3%` scene, `97.0%` shape), yet collapses on physical interaction (`75.5% / 76.6%`) and hidden physics (`46.0%`).
+4. **Genuine action–vision correspondence is causally essential:** Breaking action alignment (`Vis-Only` or `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), cuts affordance phase by `-21%`, and erases both emergent shape (`51.8% -> 29.1%`) and hidden physics (`81.5% -> 30.1%`).
 
 ---
 
