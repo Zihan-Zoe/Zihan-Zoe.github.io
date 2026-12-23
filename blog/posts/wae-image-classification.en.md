@@ -5,7 +5,7 @@
 
 ## Executive Thesis
 
-For over a decade, **frozen linear probing on static ImageNet** has served as the default yardstick for whether an encoder has learned a "good representation space."
+For over a decade, **frozen linear probing on static ImageNet** has served as the default yardstick for whether a model has the capability to learn a "good representation space."
 In this technical note, we argue—and prove via systematic empirical counterexamples—that **this static evaluation paradigm is fundamentally misspecified for world representation learning**.
 
 An isolated static photograph strips away time, action, camera geometry, and causal dynamics. Consequently, maximizing static ImageNet classification actively rewards **destroying spatial geometry and ignoring physical causality** in favor of view-invariant noun clustering.
@@ -35,7 +35,7 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 | **`Pixel Autoencoder`** (64-D Scratch) | — | — | **`92.3%`** | `75.5%` / `76.6%` | `46.0%` |
 | **`WAE (Ours, 0-SIGReg)`** (46s–5m Scratch) | `25.58%` (`11.18%`) | **`+0.226` (#1 — 2× DINOv2!)** | `90.9%` (`91.4%` kNN) | **`88.7%` / `88.7%` (#1!)** | **`81.5%` (#1, +39.6%!)** |
 
-![Main Counterexample: High Static ImageNet Accuracy Does Not Imply a Good World Representation](assets/fig_imagenet_counterexample.png)
+![Main Counterexample: High Static ImageNet Accuracy Does Not Mean a Model Can Learn a Good World Representation Space](assets/fig_imagenet_counterexample.png)
 
 *(Honest scope note: on single-frame static 3D end-effector coordinate regression in `LIBERO`, `224×224` high-resolution static templates such as `DINOv2` (`0.963`) and `Supervised` (`0.955`) localize visible robot-arm pixels slightly more finely than `64×64` scratch `WAE` (`0.825`); yet the moment the query shifts to **physical interaction phase**, **gripper contact**, **relative camera geometry**, or **hidden physical laws**, zero-label scratch `WAE` decisively overtakes every 142M–400M static giant.)*
 
@@ -78,7 +78,7 @@ Breaking true action–vision correspondence (`Vis-Only` and `WAE Shuffled-Actio
 
 ## Conclusion
 
-**Static ImageNet accuracy is a narrow proxy for view-invariant noun recognition—not a valid measure of world representation quality.** Evaluating representation spaces without dynamics, geometry, or physical interaction systematically rewards models that discard the very spatial and causal structure required to act in the real world. World-Anchored Encoders (`WAE`) show that when representation learning is grounded in genuine external interactions, both object classification and physical world understanding emerge together—with zero distributional regularization.
+**Static ImageNet accuracy is a narrow proxy for view-invariant noun recognition—it does not demonstrate that a model can learn a good world representation space.** Evaluating representation spaces without dynamics, geometry, or physical interaction systematically rewards models that discard the very spatial and causal structure required to act in the real world. World-Anchored Encoders (`WAE`) show that when representation learning is grounded in genuine external interactions, both object classification and physical world understanding emerge together—with zero distributional regularization.
 
 ---
 

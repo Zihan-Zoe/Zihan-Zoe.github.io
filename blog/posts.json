@@ -8,8 +8,8 @@
       "zh": "约 7 分钟阅读"
     },
     "title": {
-      "en": "Why High Static ImageNet Accuracy Does Not Imply a Good World Representation Space",
-      "zh": "为什么静态 ImageNet 跑分高，不代表学出了好的世界表征空间？"
+      "en": "Why High Static ImageNet Accuracy Does Not Mean a Model Can Learn a Good World Representation Space",
+      "zh": "为什么静态 ImageNet 跑分高，不代表模型有能力学出好的世界表征空间？"
     },
     "subtitle": {
       "en": "Empirical Counterexamples Across DINOv2 (142M), CLIP (400M), Supervised ImageNet, LeJEPA, and World-Anchored Encoders (WAE)",
