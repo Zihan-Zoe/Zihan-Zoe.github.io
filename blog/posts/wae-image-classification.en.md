@@ -57,20 +57,20 @@ All models are evaluated strictly **frozen** across the exact same held-out spli
 
 ---
 
-## 3. Complete Controlled Ablations on Physical Interaction (Study 1 Details)
+## 3. Controlled Causal Ablations: Why Genuine Physical Interaction Matters (`LIBERO` & `PhysClass`)
 
-To isolate causality on real 3D `LIBERO-Spatial` and controlled `PhysClass` (6 strictly matched arms sharing an identical 64-D `SpatialConvEncoder`, zero class labels, zero augmentations, zero EMA):
+To verify that both emergent scene recognition and physical-law discovery truly come from **genuine action–vision causality**—rather than arbitrary network features or regularization alone—we run 6 strictly matched models sharing an identical 64-D `SpatialConvEncoder` (zero class labels, zero augmentations, zero EMA):
 
-| Arm (Identical 64-D Encoder, Zero Labels) | **`LIBERO`** 10-Class Scene (Lin / kNN) | **`LIBERO`** 4-Phase / Gripper / EE $R^2$ | **`LIBERO`** EffRank | **`PhysClass-Coupled`** 1-Frame Shape | **`PhysClass-Identical`** 4-Class Physics (Lin / kNN) |
+| Model (Identical 64-D Encoder, Zero Labels) | **`LIBERO`** 10-Class Scene (Lin / kNN) | **`LIBERO`** 4-Phase / Gripper / EE $R^2$ | **`LIBERO`** EffRank | **`PhysClass-Coupled`** 1-Frame Shape | **`PhysClass-Identical`** 4-Class Physics (Lin / kNN) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`WAE (Ours, 0-SIGReg)`** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / `+0.825` | **`16.7`** | **`51.8%`** (+10% vs `SIGReg`) | **`81.5%` / `75.2%`** |
-| `Joint + SIGReg` ($\lambda{=}0.1$) | `93.0%` / `93.2%` | `88.7%` / `87.5%` / `+0.894` | `33.1` | `41.8%` | `92.1%` / `75.0%` |
+| `WAE + SIGReg` ($\lambda{=}0.1$) | `93.0%` / `93.2%` | `88.7%` / `87.5%` / `+0.894` | `33.1` | `41.8%` | `92.1%` / `75.0%` |
 | `Pixel Autoencoder` | `92.3%` / `90.2%` | `75.5%` / `76.6%` / `+0.813` | `41.9` | `97.0%` | `46.0%` / `61.8%` |
 | `Vis-Only` (0-SIGReg) | `80.6%` / `81.9%` | `67.7%` / `73.8%` / `+0.264` | `4.2` | `35.9%` | `42.2%` / `47.9%` |
 | `WAE Shuffled-Action` (Neg. Ctrl) | `80.6%` / `79.7%` | `67.6%` / `72.3%` / `+0.297` | `7.3` | `29.1%` | `30.1%` / `46.1%` |
 | `Random Encoder` (Floor) | `73.3%` / `72.5%` | `65.8%` / `71.0%` / `+0.524` | `34.7` | `34.0%` | `43.5%` / `49.6%` |
 
-![Study 1 Controlled 6-Arm Ablation](assets/fig_emergent_visual_classification.png)
+![Controlled 6-Model Causal Ablation on LIBERO-Spatial and PhysClass](assets/fig_emergent_visual_classification.png)
 
 Breaking true action–vision correspondence (`Vis-Only` and `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), slashes physical affordance accuracy by `-21%`, and erases both emergent shape classification (`51.8% -> 29.1%`) and hidden-physics classification (`81.5% -> 30.1%`).
 
