@@ -54,7 +54,7 @@ Even when a frozen representation scores above `90%` on a static linear probe, t
 
 ### 2.1 Topological Folding & Control Collapse (`TwoRoom`)
 In our companion `WAE` preprint ([Jin, 2026](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)) on non-convex `TwoRoom` visual navigation, adding isotropic `SIGReg` still yields **`0.911`** on static linear position probing. Yet inspecting the manifold reveals severe structural damage:
-- Effective rank inflates by `18×` (`4.7 -> 84.5`);
+- Effective rank (the effective number of independent dimensions actively occupied by the latent space, measured via the spectral entropy $\exp(-\sum_i p_i \log p_i)$ of its singular values) inflates by `18×` (`4.7 -> 84.5`);
 - Latent trajectories fold directly across solid walls (`0.07% -> 10.11%` barrier violations);
 - Inverse dynamics collapse (`Inv R² = -0.079`);
 - One-shot goal-conditioned planning drops over `3×` (`89.3% -> 27.3%`).
