@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "slug": "wae-image-classification",
+    "date": "2026-12-23",
+    "category": "world-models",
+    "readingTime": {
+      "en": "7 min read",
+      "zh": "约 7 分钟阅读"
+    },
+    "title": {
+      "en": "Why High Static ImageNet Accuracy Does Not Imply a Good World Representation Space",
+      "zh": "为什么静态 ImageNet 跑分高，不代表学出了好的世界表征空间？"
+    },
+    "subtitle": {
+      "en": "Empirical Counterexamples Across DINOv2 (142M), CLIP (400M), Supervised ImageNet, LeJEPA, and World-Anchored Encoders (WAE)",
+      "zh": "横跨 DINOv2（1.42 亿图）、CLIP（4 亿图文对）、有监督 ImageNet、LeJEPA 与世界锚定编码器（WAE）的系统性实证反证"
+    },
+    "summary": {
+      "en": "Systematic counterexamples across DINOv2, CLIP, Supervised ImageNet, LeJEPA, and scratch zero-SIGReg WAE showing how static view-invariant noun clustering erases spatial geometry and physical causality—while action-anchored representations recover both classification and physical laws.",
+      "zh": "横跨 DINOv2、CLIP、有监督 ImageNet、LeJEPA 与零 SIGReg 的 WAE 的系统实证反证：静态视角不变名词聚类会主动抹平空间几何与物理因果，而锚定真实交互的表征能同时涌现物体分类与物理规律。"
+    },
+    "tags": {
+      "en": ["World Models", "Representation Learning", "ImageNet Counterexample", "WAE"],
+      "zh": ["世界模型", "表征学习", "ImageNet 反例", "WAE"]
+    }
+  }
+]
