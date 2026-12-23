@@ -54,7 +54,7 @@ Even when a frozen representation scores above `90%` on a static linear probe, t
 
 ### 2.1 Topological Folding & Control Collapse (`TwoRoom`)
 In our companion `WAE` preprint ([Jin, 2026](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)) on non-convex `TwoRoom` visual navigation, adding isotropic `SIGReg` still yields **`0.911`** on static linear position probing. Yet inspecting the manifold reveals severe structural damage:
-- Effective rank (the effective number of independent dimensions actively occupied by the latent space, measured via the spectral entropy $\exp(-\sum_i p_i \log p_i)$ of its singular values) inflates by `18×` (`4.7 -> 84.5`);
+- Effective rank (in a 2D navigation task whose true intrinsic dimension is just `2`: $(x, y)$ position) inflates by `18×` (`4.7 -> 84.5`);
 - Latent trajectories fold directly across solid walls (`0.07% -> 10.11%` barrier violations);
 - Inverse dynamics collapse (`Inv R² = -0.079`);
 - One-shot goal-conditioned planning drops over `3×` (`89.3% -> 27.3%`).
@@ -80,7 +80,7 @@ To isolate causality cleanly, we compare **7 matched small models** sharing the 
 
 Three sharp causal lessons follow directly from Table 2:
 1. **Forward-only world models + `SIGReg` (`Official LeWM`) still suffer slow-feature action blindness:** Even with official `BatchNorm1d` `projector` and `pred_proj` properly included, forward MSE (`0.006`) is easily minimized by slow, action-insensitive features (`z_{t+1} ≈ z_t`). `LeWM` trails `WAE` by `-10.7%` Lin / `-33.9%` kNN on `LIBERO` scenes, `-23.8%` on interaction phase, `-15.8%` on emergent shape, and `-41.5%` on hidden physics.
-2. **Static pixel memorization (`Pixel Autoencoder`) is not physical understanding:** Pixel reconstruction acts as an image compressor—spending `2.5×` more effective rank (`41.9` vs. `16.7`) memorizing raw background and contour pixels. That inflates static scores (`92.3%` scene, `97.0%` shape), yet collapses on physical interaction (`75.5% / 76.6%`) and hidden physics (`46.0%`).
+2. **Static pixel memorization (`Pixel Autoencoder`, a standard pixel-reconstruction autoencoder with no actions or time) is not physical understanding:** Pixel reconstruction acts as an image compressor—spending `2.5×` more effective rank (`41.9` vs. `WAE 16.7`, where `LIBERO-Spatial`'s true physical state is ~10–15 DoF for the 7-DoF arm, gripper, and manipulated objects) memorizing raw background and contour pixels. That inflates static scores (`92.3%` scene, `97.0%` shape), yet collapses on physical interaction (`75.5% / 76.6%`) and hidden physics (`46.0%`).
 3. **Genuine action–vision correspondence is causally essential:** Breaking action alignment (`Vis-Only` or `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), cuts affordance phase by `-21%`, and erases both emergent shape (`51.8% -> 29.1%`) and hidden physics (`81.5% -> 30.1%`).
 
 ---
