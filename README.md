@@ -1,6 +1,6 @@
 # zihan-zoe.github.io
 
-- **Homepage:** https://zihan-zoe.github.io/ (bilingual EN/ZH homepage with butterfly brand mark `assets/butterfly-logo.png`, research focus, and contact card links; supports `?lang=zh` / `?lang=en`)
+- **Homepage:** https://zihan-zoe.github.io/ (bilingual EN/ZH homepage with butterfly brand mark `assets/butterfly-logo.png`, research focus, live project pages & talks, and contact card links; supports `?lang=zh` / `?lang=en`)
 - **Contact card:** https://zihan-zoe.github.io/card/ (QR: `qr/card.png` for screens, `qr/card.svg` for print; reuse it anywhere)
 - **Videos:** `https://zihan-zoe.github.io/v/<slug>/` (player with captions; `video.mp4`, `captions.en.vtt`, `poster.jpg`)
 - **Posters:** `https://zihan-zoe.github.io/p/<slug>/poster.pdf` (kept next to the paper's redirect page)

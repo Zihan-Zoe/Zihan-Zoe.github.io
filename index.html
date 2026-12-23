@@ -402,6 +402,61 @@
     line-height: 1.68;
   }
 
+  /* ---------- Interactive Showcase Grid ---------- */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #FFFFFF 0%, #FAF8FF 100%);
+    color: var(--ink);
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .showcase-card:hover {
+    border-color: var(--violet);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+  .showcase-tag {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+    font-size: 11.5px;
+    color: var(--violet-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .showcase-card h3 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 600;
+    font-size: 16.5px;
+    margin-top: 7px;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .showcase-card p {
+    margin-top: 7px;
+    font-size: 13.8px;
+    color: var(--muted);
+    line-height: 1.62;
+  }
+  .showcase-go {
+    margin-top: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--violet-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .showcase-card:hover .showcase-go { color: var(--violet); }
+
   /* ---------- Connect Banner ---------- */
   .connect-banner {
     margin-top: 48px;
@@ -493,6 +548,7 @@
     .portrait-col { order: -1; }
     .portrait-frame { max-width: 220px; }
     .pillars { grid-template-columns: 1fr; }
+    .showcase-grid { grid-template-columns: 1fr; }
     .connect-banner { padding: 24px 22px; }
   }
   @media (max-width: 600px) {
@@ -522,6 +578,10 @@
         <a href="#research" class="hide-sm">
           <span class="lang-en">Research</span>
           <span class="lang-zh">研究方向</span>
+        </a>
+        <a href="#projects" class="hide-sm">
+          <span class="lang-en">Projects</span>
+          <span class="lang-zh">项目与演讲</span>
         </a>
         <a class="nav-cta" href="card/">
           <span class="lang-en">Contact Card</span>
@@ -658,6 +718,67 @@
           通过严格受控的因子实验，系统拆解基础模型、自演化技能、执行框架（Harness）与推理预算之间的交互机制，定位智能体错误恢复生效与失效的边界。
         </p>
       </article>
+    </div>
+  </section>
+
+  <!-- Live Project Pages & Talks -->
+  <section id="projects" class="block">
+    <div class="section-head">
+      <h2 class="section-title">
+        <img src="assets/butterfly-logo.png" alt="">
+        <span class="lang-en">Live Project Pages &amp; Talks</span>
+        <span class="lang-zh">在线项目页与演讲</span>
+      </h2>
+      <span class="section-sub lang-en">Interactive demos, leaderboards, and presentation media</span>
+      <span class="section-sub lang-zh">交互演示、评测排行榜与学术报告视频</span>
+    </div>
+    <div class="showcase-grid">
+      <a class="showcase-card" href="https://zihan-zoe.github.io/PhysWall-Bench/" target="_blank" rel="noopener">
+        <div>
+          <span class="showcase-tag lang-en">Interactive Benchmark · Leaderboard</span>
+          <span class="showcase-tag lang-zh">交互基准 · 排行榜</span>
+          <h3>PhysWall-Bench</h3>
+          <p class="lang-en">Real-time physical hard walls vs. time-frozen reasoning across continuous visual servoing tasks, live replays, and full model leaderboard.</p>
+          <p class="lang-zh">对比实时连续视觉伺服中的物理硬墙与暂停时间推理，包含实机回放演示与完整模型评测排行榜。</p>
+        </div>
+        <span class="showcase-go lang-en">Explore project page →</span>
+        <span class="showcase-go lang-zh">查看项目页 →</span>
+      </a>
+      <a class="showcase-card" href="https://zihan-zoe.github.io/VA-Joint-Predictor/" target="_blank" rel="noopener">
+        <div>
+          <span class="showcase-tag lang-en">World Model · Open Code</span>
+          <span class="showcase-tag lang-zh">世界模型 · 开源代码</span>
+          <h3 class="lang-en">VAJP: Masked Video–Action Prediction</h3>
+          <h3 class="lang-zh">VAJP：掩码视频-动作联合预测</h3>
+          <p class="lang-en">One bidirectional masked Transformer checkpoint for forward rollout, inverse action inference, and single-pass goal-conditioned planning.</p>
+          <p class="lang-zh">单一双向掩码 Transformer 权重，通过不同掩码统一前向预测、逆向动作推断与单步目标规划。</p>
+        </div>
+        <span class="showcase-go lang-en">Explore project page →</span>
+        <span class="showcase-go lang-zh">查看项目页 →</span>
+      </a>
+      <a class="showcase-card" href="https://zihan-zoe.github.io/PreplayWM/" target="_blank" rel="noopener">
+        <div>
+          <span class="showcase-tag lang-en">JEPA Planning · 13 OOD Suites</span>
+          <span class="showcase-tag lang-zh">JEPA 规划 · 13 套 OOD 基准</span>
+          <h3 class="lang-en">PREPLAY for Frozen JEPA World Models</h3>
+          <h3 class="lang-zh">PREPLAY：面向冻结 JEPA 世界模型的双向规划器</h3>
+          <p class="lang-en">Bidirectional feasibility-tested latent planning with zero retraining, 1,400× fewer world-model calls, and zero-shot obstacle avoidance.</p>
+          <p class="lang-zh">无需重训世界模型的双向可行性潜空间规划器，将世界模型调用量降低约 1,400 倍并支持零样本未知障碍绕行。</p>
+        </div>
+        <span class="showcase-go lang-en">Explore project page →</span>
+        <span class="showcase-go lang-zh">查看项目页 →</span>
+      </a>
+      <a class="showcase-card" href="v/iab2026/">
+        <div>
+          <span class="showcase-tag lang-en">NeurIPS 2026 IAB · Video &amp; Poster</span>
+          <span class="showcase-tag lang-zh">NeurIPS 2026 IAB · 演讲视频与海报</span>
+          <h3>The Same Skill, a Different Harness</h3>
+          <p class="lang-en">Captioned presentation video and downloadable poster tracing how execution harnesses reshape agent skill gains and error recovery.</p>
+          <p class="lang-zh">带字幕的学术演讲视频与可下载海报，系统追踪执行框架（Harness）如何重塑智能体技能增益与错误恢复。</p>
+        </div>
+        <span class="showcase-go lang-en">Watch video &amp; poster →</span>
+        <span class="showcase-go lang-zh">观看视频与海报 →</span>
+      </a>
     </div>
 
     <div class="connect-banner">
