@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Zihan Jin</title>
+<meta name="description" content="Research notes, technical essays, and reflections by Zihan Jin at the intersection of world models, computational neuroscience, neural interfaces, and agentic systems.">
+<meta property="og:title" content="Blog · Zihan Jin">
+<meta property="og:description" content="Research notes & essays across physical world models, computational neuroscience, and AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zihan-zoe.github.io/blog/">
+<meta property="og:image" content="https://zihan-zoe.github.io/card/photo.jpg">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var saved = localStorage.getItem('zihan-site-lang');
+      var lang = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --ink: #1E1B3A;
+    --violet: #6A4DF0;
+    --violet-deep: #5A3FE0;
+    --lilac: #BFA7FF;
+    --lav: #F6F2FF;
+    --lav-soft: #FAF8FF;
+    --border: #EAE3FF;
+    --border-strong: #D7CBFF;
+    --muted: #5B5677;
+    --muted-light: #767091;
+    --white: #FFFFFF;
+    --shadow-sm: 0 2px 10px rgba(30, 27, 58, 0.045);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+  }
+
+  html[data-lang="en"] .lang-zh { display: none !important; }
+  html[data-lang="zh"] .lang-en { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.72;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="zh"] body { line-height: 1.82; }
+
+  a {
+    color: var(--violet-deep);
+    text-decoration: none;
+    transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+  a:hover { color: var(--violet); }
+
+  .container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Sticky Navbar ---------- */
+  header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 66px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+  .brand:hover { color: var(--violet-deep); }
+  .brand img { height: 27px; width: auto; display: block; transition: transform 0.25s ease; }
+  .brand:hover img { transform: translateY(-1px) scale(1.04); }
+  .brand-tag {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--violet-deep);
+    background: var(--lav);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  nav.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  nav.nav-links a {
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  nav.nav-links a:hover,
+  nav.nav-links a.active {
+    color: var(--violet-deep);
+    font-weight: 600;
+  }
+  nav.nav-links a.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--lav);
+    color: var(--violet-deep);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  nav.nav-links a.nav-cta:hover {
+    background: var(--violet);
+    color: var(--white);
+    border-color: var(--violet);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--lav);
+    border: 1px solid var(--border-strong);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    line-height: 1.25;
+    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .lang-btn:hover { color: var(--violet-deep); }
+  .lang-btn.active {
+    background: var(--white);
+    color: var(--violet-deep);
+    box-shadow: 0 1px 4px rgba(30, 27, 58, 0.10);
+  }
+
+  /* ---------- Blog Header ---------- */
+  .blog-hero {
+    background:
+      radial-gradient(580px 300px at 86% 18%, rgba(106, 77, 240, 0.08), transparent 72%),
+      radial-gradient(520px 280px at 12% 10%, rgba(191, 167, 255, 0.14), transparent 70%),
+      linear-gradient(180deg, #FCFAFF 0%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 52px 0 42px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 13px 5px 10px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--violet-deep);
+    margin-bottom: 16px;
+  }
+  .eyebrow img { height: 16px; width: auto; display: block; }
+  .blog-hero h1 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4.5vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .blog-hero p.lead {
+    margin-top: 12px;
+    max-width: 680px;
+    font-size: 15.8px;
+    color: var(--muted);
+  }
+
+  /* ---------- Filter Bar ---------- */
+  main { flex: 1; padding: 40px 0 20px; }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn {
+    cursor: pointer;
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--white);
+    color: var(--muted);
+    transition: all 0.16s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--violet);
+    color: var(--violet-deep);
+    background: var(--lav-soft);
+  }
+  .filter-btn.active {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .post-count {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+    font-size: 12.5px;
+    color: var(--muted-light);
+  }
+
+  /* ---------- Post Cards ---------- */
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .post-card {
+    display: block;
+    padding: 24px 26px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--ink);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .post-card:hover {
+    border-color: var(--violet);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+    color: var(--ink);
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .cat-pill {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--lav);
+    color: var(--violet-deep);
+    border: 1px solid var(--border-strong);
+  }
+  .post-date, .post-read {
+    font-size: 13px;
+    color: var(--muted-light);
+  }
+  .post-card h2 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .post-card:hover h2 { color: var(--violet-deep); }
+  .post-card p.excerpt {
+    margin-top: 8px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.68;
+  }
+  .post-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--lav-soft);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .read-more {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--violet-deep);
+  }
+
+  /* ---------- Empty / Coming Soon Editorial State ---------- */
+  .empty-panel {
+    padding: 36px 32px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(145deg, #F6F2FF 0%, #FAF8FF 55%, #FFFFFF 100%);
+    border: 1px solid var(--border-strong);
+  }
+  .empty-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .empty-head img { height: 24px; width: auto; display: block; }
+  .empty-head h2 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .empty-panel p.empty-desc {
+    margin-top: 10px;
+    max-width: 660px;
+    font-size: 14.8px;
+    color: var(--muted);
+  }
+  .tracks-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .track-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 18px 16px;
+  }
+  .track-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--violet-deep);
+    background: var(--lav);
+    border: 1px solid var(--border-strong);
+    padding: 2px 7px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 9px;
+  }
+  .track-box h3 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .track-box p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .empty-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .chip:hover {
+    border-color: var(--violet);
+    background: var(--lav-soft);
+    color: var(--violet-deep);
+  }
+  .chip.primary {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .chip.primary:hover {
+    background: var(--violet-deep);
+    border-color: var(--violet-deep);
+    color: var(--white);
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer {
+    margin-top: 60px;
+    border-top: 1px solid var(--border);
+    background: var(--lav-soft);
+    padding: 30px 0 36px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--muted);
+    font-size: 13.8px;
+  }
+  .footer-brand img { height: 22px; width: auto; display: block; }
+  .footer-brand strong {
+    color: var(--ink);
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 600;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13.8px;
+  }
+  .footer-links a { color: var(--muted); font-weight: 500; }
+  .footer-links a:hover { color: var(--violet-deep); }
+
+  @media (max-width: 780px) {
+    .tracks-grid { grid-template-columns: 1fr; }
+    .empty-panel { padding: 26px 20px; }
+  }
+  @media (max-width: 600px) {
+    .brand-tag { display: none; }
+    nav.nav-links { gap: 12px; }
+    nav.nav-links a.hide-sm { display: none; }
+    .nav-right { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../">
+      <img src="../assets/butterfly-logo.png" alt="Zihan Jin butterfly logo">
+      <span>Zihan Jin</span>
+      <span class="brand-tag lang-en">AI × Brain</span>
+      <span class="brand-tag lang-zh">AI × 脑科学</span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../" class="hide-sm">
+          <span class="lang-en">Home</span>
+          <span class="lang-zh">主页</span>
+        </a>
+        <a href="./" class="active">
+          <span class="lang-en">Blog</span>
+          <span class="lang-zh">博客</span>
+        </a>
+        <a class="nav-cta" href="../card/">
+          <span class="lang-en">Contact Card</span>
+          <span class="lang-zh">电子名片</span>
+        </a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="blog-hero">
+  <div class="container">
+    <div class="eyebrow">
+      <img src="../assets/butterfly-logo.png" alt="">
+      <span class="lang-en">Research Notes &amp; Essays · AI × Brain</span>
+      <span class="lang-zh">研究随笔与技术笔记 · AI × 脑科学</span>
+    </div>
+    <h1 class="lang-en">Blog</h1>
+    <h1 class="lang-zh">博客与研究笔记</h1>
+    <p class="lead lang-en">
+      Long-form technical notes, experimental diagnostics, and open reflections across physical world models, computational neuroscience, neural interfaces, and agentic systems.
+    </p>
+    <p class="lead lang-zh">
+      记录关于物理世界模型、计算神经科学、神经接口与智能体系统的深度技术笔记、实验洞察与研究随笔。
+    </p>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+    <div class="toolbar">
+      <div class="filter-bar" role="tablist" aria-label="Filter posts by topic">
+        <button class="filter-btn active" type="button" data-filter="all">
+          <span class="lang-en">All</span>
+          <span class="lang-zh">全部</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="world-models">
+          <span class="lang-en">World Models &amp; AI</span>
+          <span class="lang-zh">世界模型与物理智能</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="neuro">
+          <span class="lang-en">Neuroscience</span>
+          <span class="lang-zh">神经科学</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="agents">
+          <span class="lang-en">Agentic Systems</span>
+          <span class="lang-zh">智能体系统</span>
+        </button>
+        <button class="filter-btn" type="button" data-filter="notes">
+          <span class="lang-en">Notes &amp; Ideas</span>
+          <span class="lang-zh">思考随笔</span>
+        </button>
+      </div>
+      <span class="post-count" id="post-count"></span>
+    </div>
+
+    <div id="post-list" class="post-list"></div>
+
+    <section id="empty-state" class="empty-panel" hidden>
+      <div class="empty-head">
+        <img src="../assets/butterfly-logo.png" alt="">
+        <h2 class="lang-en">First Research Notes Coming Soon</h2>
+        <h2 class="lang-zh">首篇深度研究笔记整理发布中</h2>
+      </div>
+      <p class="empty-desc lang-en">
+        This space is ready for bilingual English &amp; Chinese research essays, negative-result analyses, and method deep dives. New posts will appear here as they are finalized.
+      </p>
+      <p class="empty-desc lang-zh">
+        这里将持续发布中英双语的科研长文、实验方法复盘、反例分析与跨学科随笔。首篇完整笔记定稿后会第一时间上线。
+      </p>
+      <div class="tracks-grid">
+        <div class="track-box">
+          <span class="track-num">01</span>
+          <h3 class="lang-en">Physical Representations</h3>
+          <h3 class="lang-zh">物理表征与世界模型</h3>
+          <p class="lang-en">What makes a representation genuinely physical—geometry, dynamics, counterfactuals, and real-time control.</p>
+          <p class="lang-zh">探讨什么样的表征才真正理解物理世界——几何结构、动力学规律、反事实预测与实时控制。</p>
+        </div>
+        <div class="track-box">
+          <span class="track-num">02</span>
+          <h3 class="lang-en">Neural Circuits &amp; Interfaces</h3>
+          <h3 class="lang-zh">神经环路与脑机接口</h3>
+          <p class="lang-en">Hippocampal spatial coding, unsupervised spike sorting, and lessons shared between biological and artificial manifolds.</p>
+          <p class="lang-zh">海马空间编码、无监督尖峰分选，以及生物神经流形与人工表征空间的共通原理。</p>
+        </div>
+        <div class="track-box">
+          <span class="track-num">03</span>
+          <h3 class="lang-en">Agent Evaluation &amp; Craft</h3>
+          <h3 class="lang-zh">智能体评估与研究方法</h3>
+          <p class="lang-en">Controlled ablations, harness effects, failure diagnostics, and practical engineering notes from building experiments.</p>
+          <p class="lang-zh">严格受控消融、执行框架效应、失败诊断，以及一线实验工程中的实用笔记。</p>
+        </div>
+      </div>
+      <div class="empty-actions">
+        <a class="chip primary" href="../">
+          <span class="lang-en">← Back to Homepage</span>
+          <span class="lang-zh">← 返回个人主页</span>
+        </a>
+        <a class="chip" href="../#projects">
+          <span class="lang-en">Live Project Pages &amp; Talks</span>
+          <span class="lang-zh">查看在线项目页与演讲</span>
+        </a>
+        <a class="chip" href="../card/">
+          <span class="lang-en">Contact Card</span>
+          <span class="lang-zh">打开电子名片</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/butterfly-logo.png" alt="Butterfly logo">
+      <span class="lang-en"><strong>Zihan Jin</strong> · AI × Brain · © 2026</span>
+      <span class="lang-zh"><strong>Zihan Jin</strong> · AI × 脑科学 · © 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="../"><span class="lang-en">Home</span><span class="lang-zh">主页</span></a>
+      <a href="../card/"><span class="lang-en">Contact Card</span><span class="lang-zh">电子名片</span></a>
+      <a href="mailto:zihanjin@usc.edu"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
+      <a href="https://github.com/Zihan-Zoe" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://x.com/ZihanJin423" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var langButtons = document.querySelectorAll('[data-set-lang]');
+    var filterButtons = document.querySelectorAll('[data-filter]');
+    var postList = document.getElementById('post-list');
+    var emptyState = document.getElementById('empty-state');
+    var postCount = document.getElementById('post-count');
+
+    var titles = {
+      en: 'Blog · Zihan Jin',
+      zh: '博客 · Zihan Jin'
+    };
+    var catLabels = {
+      'world-models': { en: 'World Models & AI', zh: '世界模型与物理智能' },
+      'neuro': { en: 'Neuroscience', zh: '神经科学' },
+      'agents': { en: 'Agentic Systems', zh: '智能体系统' },
+      'notes': { en: 'Notes & Ideas', zh: '思考随笔' }
+    };
+
+    var allPosts = [];
+    var currentFilter = 'all';
+
+    function currentLang() {
+      return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pick(val, lang) {
+      if (val && typeof val === 'object') return val[lang] || val.en || val.zh || '';
+      return val || '';
+    }
+
+    function renderPosts() {
+      var lang = currentLang();
+      var visible = allPosts.filter(function (p) {
+        return currentFilter === 'all' || p.category === currentFilter;
+      });
+
+      if (allPosts.length === 0) {
+        postList.innerHTML = '';
+        emptyState.hidden = false;
+        postCount.textContent = lang === 'zh' ? '即将发布' : 'Coming soon';
+        return;
+      }
+
+      emptyState.hidden = true;
+      postCount.textContent = lang === 'zh'
+        ? (visible.length + ' 篇文章')
+        : (visible.length + (visible.length === 1 ? ' post' : ' posts'));
+
+      if (visible.length === 0) {
+        postList.innerHTML = '<div class="empty-panel"><p class="empty-desc">' +
+          (lang === 'zh' ? '该分类下暂无已发布文章。' : 'No published posts in this topic yet.') +
+          '</p></div>';
+        return;
+      }
+
+      postList.innerHTML = visible.map(function (p) {
+        var href = p.url ? p.url : ('post.html?slug=' + encodeURIComponent(p.slug));
+        var cat = catLabels[p.category] ? catLabels[p.category][lang] : (p.category || '');
+        var read = pick(p.readingTime, lang);
+        var tags = (p.tags && p.tags[lang]) ? p.tags[lang] : (Array.isArray(p.tags) ? p.tags : []);
+        var tagsHtml = tags.map(function (t) {
+          return '<span class="tag">' + escapeHtml(t) + '</span>';
+        }).join('');
+        return '<a class="post-card" href="' + escapeHtml(href) + '">' +
+          '<div class="post-meta">' +
+            (cat ? '<span class="cat-pill">' + escapeHtml(cat) + '</span>' : '') +
+            (p.date ? '<span class="post-date">' + escapeHtml(p.date) + '</span>' : '') +
+            (read ? '<span class="post-read">· ' + escapeHtml(read) + '</span>' : '') +
+          '</div>' +
+          '<h2>' + escapeHtml(pick(p.title, lang)) + '</h2>' +
+          '<p class="excerpt">' + escapeHtml(pick(p.summary, lang)) + '</p>' +
+          '<div class="post-foot">' +
+            '<div class="tag-row">' + tagsHtml + '</div>' +
+            '<span class="read-more">' + (lang === 'zh' ? '阅读全文 →' : 'Read note →') + '</span>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+    }
+
+    function applyLang(lang, persist) {
+      var safe = lang === 'zh' ? 'zh' : 'en';
+      root.setAttribute('data-lang', safe);
+      root.setAttribute('lang', safe === 'zh' ? 'zh-CN' : 'en');
+      document.title = titles[safe];
+      langButtons.forEach(function (btn) {
+        var active = btn.getAttribute('data-set-lang') === safe;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (persist) {
+        try { localStorage.setItem('zihan-site-lang', safe); } catch (e) {}
+      }
+      renderPosts();
+    }
+
+    langButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterButtons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderPosts();
+      });
+    });
+
+    applyLang(root.getAttribute('data-lang') || 'en', false);
+
+    fetch('posts.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (data) {
+        allPosts = Array.isArray(data) ? data : [];
+        renderPosts();
+      })
+      .catch(function () {
+        allPosts = [];
+        renderPosts();
+      });
+  })();
+</script>
+</body>
+</html>

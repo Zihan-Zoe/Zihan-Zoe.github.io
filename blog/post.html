@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Note · Zihan Jin</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var saved = localStorage.getItem('zihan-site-lang');
+      var lang = (q === 'zh' || q === 'en') ? q : ((saved === 'zh' || saved === 'en') ? saved : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --ink: #1E1B3A;
+    --violet: #6A4DF0;
+    --violet-deep: #5A3FE0;
+    --lilac: #BFA7FF;
+    --lav: #F6F2FF;
+    --lav-soft: #FAF8FF;
+    --border: #EAE3FF;
+    --border-strong: #D7CBFF;
+    --muted: #5B5677;
+    --muted-light: #767091;
+    --white: #FFFFFF;
+  }
+
+  html[data-lang="en"] .lang-zh { display: none !important; }
+  html[data-lang="zh"] .lang-en { display: none !important; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 16px;
+    line-height: 1.78;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-lang="zh"] body { line-height: 1.88; }
+  a { color: var(--violet-deep); text-decoration: none; }
+  a:hover { color: var(--violet); text-decoration: underline; }
+
+  .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .article-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 42px 24px 64px; flex: 1; }
+
+  header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 66px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .brand:hover { text-decoration: none; color: var(--violet-deep); }
+  .brand img { height: 26px; width: auto; display: block; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .back-link { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .back-link:hover { color: var(--violet-deep); text-decoration: none; }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--lav);
+    border: 1px solid var(--border-strong);
+    gap: 2px;
+  }
+  .lang-btn {
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .lang-btn.active {
+    background: var(--white);
+    color: var(--violet-deep);
+    box-shadow: 0 1px 4px rgba(30, 27, 58, 0.10);
+  }
+
+  .post-header {
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted-light);
+    margin-bottom: 12px;
+  }
+  .cat-pill {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--lav);
+    color: var(--violet-deep);
+    border: 1px solid var(--border-strong);
+  }
+  .post-header h1 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 4vw, 35px);
+    line-height: 1.24;
+    color: var(--ink);
+  }
+
+  /* Markdown Prose */
+  .prose h1 { display: none; }
+  .prose h2 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 34px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .prose h3 {
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    margin: 26px 0 10px;
+  }
+  .prose p { margin: 14px 0; color: #2B2748; }
+  .prose ul, .prose ol { margin: 14px 0 14px 24px; color: #2B2748; }
+  .prose li { margin: 6px 0; }
+  .prose blockquote {
+    margin: 18px 0;
+    padding: 14px 18px;
+    background: var(--lav-soft);
+    border-left: 3.5px solid var(--violet);
+    border-radius: 0 10px 10px 0;
+    color: var(--ink);
+  }
+  .prose code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+    background: var(--lav);
+    color: var(--violet-deep);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .prose pre {
+    margin: 18px 0;
+    padding: 16px 18px;
+    background: #1E1B3A;
+    color: #F6F2FF;
+    border-radius: 12px;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  .prose pre code { background: transparent; color: inherit; padding: 0; }
+  .prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin: 18px 0;
+    display: block;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+    overflow-x: auto;
+    display: block;
+  }
+  .prose th, .prose td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .prose th {
+    background: var(--lav-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  footer.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--lav-soft);
+    padding: 28px 0 34px;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13.8px;
+    color: var(--muted);
+  }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+  .footer-brand img { height: 20px; width: auto; display: block; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../">
+      <img src="../assets/butterfly-logo.png" alt="Zihan Jin butterfly logo">
+      <span>Zihan Jin</span>
+    </a>
+    <div class="nav-right">
+      <a class="back-link" href="./">
+        <span class="lang-en">← All Posts</span>
+        <span class="lang-zh">← 返回博客列表</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<article class="article-wrap">
+  <div class="post-header" id="post-header"></div>
+  <div class="prose" id="post-body"></div>
+</article>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/butterfly-logo.png" alt="Butterfly logo">
+      <span class="lang-en"><strong>Zihan Jin</strong> · AI × Brain · © 2026</span>
+      <span class="lang-zh"><strong>Zihan Jin</strong> · AI × 脑科学 · © 2026</span>
+    </div>
+    <div>
+      <a href="./"><span class="lang-en">Blog</span><span class="lang-zh">博客</span></a> ·
+      <a href="../"><span class="lang-en">Home</span><span class="lang-zh">主页</span></a> ·
+      <a href="../card/"><span class="lang-en">Contact Card</span><span class="lang-zh">电子名片</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var root = document.documentElement;
+    var langButtons = document.querySelectorAll('[data-set-lang]');
+    var headerEl = document.getElementById('post-header');
+    var bodyEl = document.getElementById('post-body');
+    var slug = new URLSearchParams(window.location.search).get('slug') || '';
+    var meta = null;
+
+    function currentLang() {
+      return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+    }
+    function pick(val, lang) {
+      if (val && typeof val === 'object') return val[lang] || val.en || val.zh || '';
+      return val || '';
+    }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderArticle() {
+      var lang = currentLang();
+      if (!slug || !/^[a-zA-Z0-9_-]+$/.test(slug)) {
+        headerEl.innerHTML = '<h1>' + (lang === 'zh' ? '未找到文章' : 'Post not found') + '</h1>';
+        bodyEl.innerHTML = '<p><a href="./">' + (lang === 'zh' ? '← 返回博客列表' : '← Back to Blog') + '</a></p>';
+        return;
+      }
+
+      var title = meta ? pick(meta.title, lang) : slug;
+      var date = meta && meta.date ? meta.date : '';
+      var read = meta ? pick(meta.readingTime, lang) : '';
+      document.title = title + ' · Zihan Jin';
+      headerEl.innerHTML =
+        '<div class="post-meta">' +
+          (date ? '<span>' + escapeHtml(date) + '</span>' : '') +
+          (read ? '<span>· ' + escapeHtml(read) + '</span>' : '') +
+        '</div>' +
+        '<h1>' + escapeHtml(title) + '</h1>';
+
+      var primaryFile = 'posts/' + slug + '.' + lang + '.md';
+      var fallbackFile = 'posts/' + slug + '.' + (lang === 'zh' ? 'en' : 'zh') + '.md';
+
+      fetch(primaryFile, { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.text() : fetch(fallbackFile, { cache: 'no-cache' }).then(function (r2) { return r2.ok ? r2.text() : null; }); })
+        .then(function (md) {
+          if (!md) {
+            bodyEl.innerHTML = '<p>' + (lang === 'zh' ? '文章文件尚未上线。' : 'Article content not found yet.') + '</p>';
+            return;
+          }
+          bodyEl.innerHTML = window.marked ? window.marked.parse(md) : '<pre>' + escapeHtml(md) + '</pre>';
+          if (window.renderMathInElement) {
+            window.renderMathInElement(bodyEl, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '\\[', right: '\\]', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        });
+    }
+
+    function applyLang(lang, persist) {
+      var safe = lang === 'zh' ? 'zh' : 'en';
+      root.setAttribute('data-lang', safe);
+      root.setAttribute('lang', safe === 'zh' ? 'zh-CN' : 'en');
+      langButtons.forEach(function (btn) {
+        var active = btn.getAttribute('data-set-lang') === safe;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (persist) {
+        try { localStorage.setItem('zihan-site-lang', safe); } catch (e) {}
+      }
+      renderArticle();
+    }
+
+    langButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    fetch('posts.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        if (Array.isArray(list)) {
+          meta = list.find(function (p) { return p.slug === slug; }) || null;
+        }
+        applyLang(root.getAttribute('data-lang') || 'en', false);
+      })
+      .catch(function () {
+        applyLang(root.getAttribute('data-lang') || 'en', false);
+      });
+  });
+</script>
+</body>
+</html>
