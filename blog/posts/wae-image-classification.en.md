@@ -3,109 +3,114 @@
 
 ---
 
-## Executive Thesis
+## The short version
 
-For over a decade, **frozen linear probing on static ImageNet** has served as the default yardstick for whether a model has the capability to learn a good representation space.
-In this note, we show through systematic empirical counterexamples that **high static ImageNet accuracy does not mean a model can learn a good world representation space**.
+**A high ImageNet score does not mean a model has learned a good representation of the world.** We tested five families of models and found that the methods with the highest classification scores tend to forget *where things are and how they move*. A small model with a low classification score does best on spatial position, robot interaction, and hidden physical laws.
 
-An isolated static photograph strips away time, action, camera geometry, and physical causality. Optimizing static classification therefore rewards view-invariant noun clustering at the expense of spatial geometry and controllable dynamics. We organize the evidence around three core points:
+## Why ask this question
 
-1. **Static ImageNet objectives and regularizers actively erase spatial geometry.**
-2. **Static linear probing cannot detect topological folding, action blindness, or uncontrollable manifolds.**
-3. **External anchoring provides a unifying theory** connecting `SimCLR`, `CLIP`, and `WAE`—explaining why grounding representations in physical interactions yields both object recognition and physical dynamics without distributional regularizers.
+For years, the standard way to judge a visual encoder has been to freeze it, train a linear classifier on ImageNet, and report the accuracy. Higher accuracy is taken to mean a better representation.
 
-> **What is `WAE` (World-Anchored Encoder)?**  
-> Introduced in our companion preprint ([Jin, 2026](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)), `WAE` is a decoder-free world-modeling framework that prevents representation collapse purely by predicting and conditioning on **immutable external actions**—with **zero distributional regularization (`SIGReg` = 0)**, **zero EMA teachers**, and **zero class labels**. In all experiments below, `WAE` is a small model trained from scratch: an **`11.2M`-param `ResNet-18`** on `ImageNet-100` (5 min on one GPU), and a **`1.08M`-param** model (**`0.87M`** visual encoder) on 3D `LIBERO-Spatial` and `PhysClass` (46–62 s on one GPU).
+But every ImageNet image is an isolated photo: there is no time, no action, and no answer to "what happens if I push it?" To classify such photos well, a training objective learns to *ignore* where an object sits in the frame, how large it is, and from which angle it is seen, and to keep only *what it is*. That is fine for classification. For an agent that has to act, such as a robot or a navigating system, the discarded information is exactly what it needs.
 
----
+## Our model: WAE
 
-## 1. Static ImageNet Objectives and Regularizers Erase Spatial Geometry
+`WAE` (World-Anchored Encoder) is trained not with class labels but with **actions**: it sees a sequence of observations and the actions taken, and predicts whichever observations or actions are hidden. The actions come from outside and the model cannot change them, so the representation cannot take the shortcut of collapsing to a constant. As a result, WAE needs no distributional regularizer such as `SIGReg` and no EMA teacher.
 
-Standard static self-supervised learning (`LeJEPA`, `DINO`, `SimCLR`) drops relative crop coordinates and pulls multi-scale views of an image toward one point, while relying on isotropic Gaussian regularization (`SIGReg`) or EMA momentum to avoid collapse. Supervised ImageNet pushes even harder, collapsing every viewpoint of a class onto a single logit direction.
-
-To test what this does to spatial geometry, we evaluate five flagship models—all strictly **frozen**—on the exact same held-out `ImageNet-100` split (`50,000` balanced train / `5,000` validation) and also probe them on real 3D physical interaction (`LIBERO-Spatial`) and visually identical hidden physical laws (`PhysClass-Identical`):
-
-- **Axis 1 (`ImageNet-100` Static Classification):** Frozen Linear Top-1 and kNN-20 across 100 real ImageNet classes (`224×224` native resolution for `DINOv2` & `CLIP`; matched `64×64` `ResNet-18`, 20 epochs for `Supervised`, `LeJEPA`, and `WAE`).
-- **Axis 2 (`ImageNet-100` Spatial Camera Geometry $R^2$):** Given two unseen crops of the same validation image, predict exact relative shift and scale $(\Delta x, \Delta y, \Delta\log w, \Delta\log h)$ via a frozen linear Ridge probe on $[h_1, h_2]$.
-- **Axis 3 (Real 3D `LIBERO-Spatial`):** 500 kitchen manipulation episodes (400 train / 100 held-out test). Frozen single-frame probing for 10-class static scene, 4-class interaction phase (`Approach / Grasp / Carry / Placed`), and gripper contact.
-- **Axis 4 (Hidden Physical Laws — `PhysClass-Identical`):** 4 visually identical objects obeying Light, Heavy, Spring-Tethered, or Immovable dynamics (`25%` 1-frame chance). To be maximally generous to static encoders, raw applied force vectors are concatenated directly into their linear probe.
-
-| Model (Training Data / Size) | **Axis 1: Static `IN-100`** Top-1 (kNN-20) | **Axis 2: `IN-100` Spatial** Camera Geom $R^2$ ↑ | **Axis 3: `LIBERO` Static** 10-Class Scene ↑ | **Axis 3: `LIBERO` Physical** 4-Phase / Gripper ↑ | **Axis 4: Hidden Physics** (+Raw Actions) ↑ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Meta `DINOv2-Small`** (142M imgs, 22M) | **`90.00%`** (`89.76%`) | `+0.117` | `91.5%` | `85.9%` / `87.5%` | `41.9%` |
-| **OpenAI `CLIP ViT-B/32`** (400M pairs, 88M) | `85.04%` (`77.64%`) | `+0.048` | `89.4%` | `83.0%` / `84.7%` | `43.1%` |
-| **`Supervised ResNet-18`** (IN-100, 11.2M) | `54.04%` (`49.86%`) | **`-0.001`** (Erased) | `91.8%` | `83.7%` / `85.5%` | `45.5%` |
-| **Official `LeJEPA`** (IN-100, 11.2M) | `30.64%` (`21.06%`) | **`-0.066`** (Negative) | `90.9%` | `80.4%` / `83.0%` | `42.8%` |
-| **Official `LeWM`** (Dynamic, 1.26M) | — | — | `80.2%` | `64.9%` / `70.5%` | `40.0%` |
-| **`Pixel Autoencoder`** (Dynamic, 1.33M) | — | — | **`92.3%`** | `75.5%` / `76.6%` | `46.0%` |
-| **`WAE` (Ours, 0-`SIGReg`)** (11.2M / 1.08M) | `25.58%` (`11.18%`) | **`+0.226` (#1 — 2× DINOv2)** | `90.9%` (`91.4%` kNN) | **`88.7%` / `88.7%` (#1)** | **`81.5%` (#1, +36%–42%)** |
-
-![Main Counterexample: High Static ImageNet Accuracy Does Not Mean a Model Can Learn a Good World Representation Space](assets/fig_imagenet_counterexample.png)
-
-The inversion between Axis 1 and Axis 2 is unmistakable: pushing static `ImageNet-100` Top-1 upward with view invariance (`LeJEPA` `30.6%`) or class supervision (`Supervised` `54.0%`) drives relative camera geometry down to **`-0.066`** and **`-0.001`**—completely erasing spatial shift and scale. Even 400M-pair `CLIP` (`+0.048`) and 142M-image `DINOv2-Small` (`+0.117`) lose most of this spatial structure, whereas `WAE` trained solely with virtual camera saccades reaches **`+0.226`**—nearly **2× `DINOv2`** and **4.7× `CLIP`**.
-
-*(Honest scope note: on single-frame 3D end-effector pixel regression in `LIBERO`, `224×224` pretrained templates like `DINOv2` (`0.963`) localize visible arm pixels slightly finer than `64×64` `WAE` (`0.825`); yet across camera geometry, interaction phase, gripper contact, and hidden physical laws, `WAE` overtakes every static giant.)*
+ImageNet has no real actions, so we use **virtual camera motion** as the action: how far the crop window shifts and how much it zooms. Every `WAE` in this post is a small model trained from scratch: an 11.2M-parameter ResNet-18 on ImageNet-100 (5 minutes on one GPU), and a 1.08M-parameter model on the robot and physics data (about 1 minute on one GPU).
 
 ---
 
-## 2. Static Linear Probing Cannot Detect Topological Folding or Uncontrollable Manifolds
+## Experiment 1: classification and spatial information move in opposite directions
 
-Even when a frozen representation scores above `90%` on a static linear probe, that score is blind to **whether the latent manifold is topologically intact, causally coupled to actions, or controllable**.
+On ImageNet-100 (100 classes, 50,000 training images) we measure two things, with every encoder frozen:
 
-### 2.1 Topological Folding & Control Collapse (`TwoRoom`)
-In our companion `WAE` preprint ([Jin, 2026](https://www.alphaxiv.org/abs/2612.world-anchored-physical-representation-learning)) on non-convex `TwoRoom` visual navigation, adding isotropic `SIGReg` still yields **`0.911`** on static linear position probing. Yet inspecting the manifold reveals severe structural damage:
-- Effective rank (in a 2D navigation task whose true intrinsic dimension is just `2`: $(x, y)$ position) inflates by `18×` (`4.7 -> 84.5`);
-- Latent trajectories fold directly across solid walls (`0.07% -> 10.11%` barrier violations);
-- Inverse dynamics collapse (`Inv R² = -0.079`);
-- One-shot goal-conditioned planning drops over `3×` (`89.3% -> 27.3%`).
+- **Classification accuracy**: the usual linear probe.
+- **Relative-position R²**: take two crops of the same image and ask how far the second is shifted and zoomed relative to the first. A higher R² means the representation keeps more spatial information; near zero means it has lost it.
 
-Static linear decodability sees none of this.
+| Model | Training data | Classification | Relative-position R² |
+| :--- | :--- | :---: | :---: |
+| DINOv2-Small | 142M images | **90.0%** | +0.117 |
+| CLIP ViT-B/32 | 400M image–text pairs | 85.0% | +0.048 |
+| Supervised ResNet-18 | ImageNet-100 | 54.0% | −0.001 |
+| LeJEPA | ImageNet-100 | 30.6% | −0.066 |
+| **WAE (ours)** | ImageNet-100 | 25.6% | **+0.226** |
 
-### 2.2 Physical Affordances, Hidden Dynamics, and 7-Model Causal Ablation (`LIBERO` & `PhysClass`)
-The same blind spot appears on real 3D `LIBERO-Spatial` and `PhysClass`. Every static giant scores `89%–92%` on 10-class `LIBERO` static scenes, yet stalls near `42%–46%` on hidden physical laws (`PhysClass-Identical`)—even with raw forces handed directly to the probe.
+The two columns rank the models almost in reverse. Supervised training and LeJEPA raise classification accuracy while spatial information drops to zero or below. DINOv2 and CLIP, trained on hundreds of millions of images, keep only a little of it. WAE has the lowest classification score but retains about 2× the spatial information of DINOv2 and about 4.7× that of CLIP.
 
-To isolate causality cleanly, we compare **7 matched small models** sharing the exact same `0.87M`-param 64-D `SpatialConvEncoder` (zero class labels, zero augmentations, zero EMA), including **Official `LeWM`** (forward autoregressive predictor + `SIGReg`, $\lambda{=}0.09$):
+![Static classification compared with spatial geometry, robot interaction, and hidden physical laws](assets/fig_imagenet_counterexample.png)
 
-| Model (Identical `0.87M` 64-D Encoder, Zero Labels) | **`LIBERO`** 10-Class Scene (Lin / kNN) | **`LIBERO`** 4-Phase / Gripper / EE $R^2$ | **`LIBERO`** EffRank | **`PhysClass-Coupled`** 1-Frame Shape | **`PhysClass-Identical`** 4-Class Physics (Lin / kNN) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`WAE` (Ours, 0-`SIGReg`)** | **`90.9%` / `91.4%`** | **`88.7%`** / **`88.7%`** / **`+0.825`** | **`16.7`** | **`51.8%`** (+22.7% vs `WAE+SIGReg`) | **`81.5%` / `75.2%`** |
-| `WAE + Official SIGReg` ($\lambda{=}0.09$) | `90.8%` / `90.7%` | `88.0%` / `87.3%` / `+0.824` | `49.2` | `29.1%` | `39.0%` / `44.2%` |
-| **Official `LeWM`** (Forward AR + `SIGReg`) | `80.2%` / `57.5%` | `64.9%` / `70.5%` / `+0.649` | `8.4` (`20.1` emb) | `36.0%` | `40.0%` / `46.0%` |
-| `Pixel Autoencoder` | `92.3%` / `90.2%` | `75.5%` / `76.6%` / `+0.813` | `41.9` | `97.0%` | `46.0%` / `61.8%` |
-| `Vis-Only` (0-`SIGReg`) | `80.6%` / `81.9%` | `67.7%` / `73.8%` / `+0.264` | `4.2` | `35.9%` | `42.2%` / `47.9%` |
-| `WAE Shuffled-Action` (Neg. Ctrl) | `80.6%` / `79.7%` | `67.6%` / `72.3%` / `+0.297` | `7.3` | `29.1%` | `30.1%` / `46.1%` |
-| `Random Encoder` (Floor) | `73.3%` / `72.5%` | `65.8%` / `71.0%` / `+0.524` | `34.7` | `34.0%` | `43.5%` / `49.6%` |
+## Experiment 2: tasks that require acting
 
-![Controlled 7-Model Causal Ablation on LIBERO-Spatial and PhysClass (Including Official LeWM)](assets/fig_emergent_visual_classification.png)
+Next we move to two tests closer to the physical world:
 
-Four sharp causal lessons follow directly from Table 2:
-1. **Adding Official `SIGReg` directly onto `WAE` hurts every single metric and wrecks physical discovery:** Under an exact single-variable toggle (`+ 0.09 × Official SIGReg` with identical Phase 1/2 schedule), effective rank triples from `16.7 -> 49.2` (filling the latent space with isotropic distractor noise), `LIBERO` drops across all five metrics (`90.8% / 90.7%`, `88.0% / 87.3%`), distractor-background shape emergence plunges **`-22.7%`** (`51.8% -> 29.1%`), and hidden-physics discovery plunges **`-42.5%`** (`81.5% -> 39.0%`).
-2. **Forward-only world models + `SIGReg` (`Official LeWM`) suffer slow-feature action blindness:** Forward prediction MSE (`0.006`) is easily minimized by slow, action-insensitive features ($z_{t+1} \approx z_t$). `LeWM` trails `WAE` by `-10.7%` Lin / `-33.9%` kNN on `LIBERO` scenes, `-23.8%` on interaction phase, `-15.8%` on emergent shape, and `-41.5%` on hidden physics.
-3. **Static pixel memorization (`Pixel Autoencoder`, a standard pixel-reconstruction autoencoder with no actions or time) is not physical understanding:** Pixel reconstruction acts as an image compressor—spending `2.5×` more effective rank (`41.9` vs. `WAE 16.7`, where `LIBERO-Spatial`'s true physical state is ~10–15 DoF for the 7-DoF arm, gripper, and manipulated objects) memorizing raw background and contour pixels. That inflates static scores (`92.3%` scene, `97.0%` shape), yet collapses on physical interaction (`75.5% / 76.6%`) and hidden physics (`46.0%`).
-4. **Genuine action–vision correspondence is causally essential:** Breaking action alignment (`Vis-Only` or `WAE Shuffled-Action`) collapses 3D end-effector decoding (`+0.825 -> +0.264/+0.297`), cuts affordance phase by `-21%`, and erases both emergent shape (`51.8% -> 29.1%`) and hidden physics (`81.5% -> 30.1%`).
+- **LIBERO-Spatial**: 500 real videos of a robot arm working in a kitchen. From a single frame, tell which **interaction phase** the arm is in (approach / grasp / carry / place).
+- **PhysClass**: four objects that **look identical** but are light, heavy, attached to a spring, or immovable. They can only be told apart by how they move when pushed (chance is 25%). For fairness, we also feed the applied force directly to the other models' classifiers.
+
+| Model | Parameters | Interaction phase | Hidden physics |
+| :--- | :---: | :---: | :---: |
+| DINOv2-Small | 22M | 85.9% | 41.9% |
+| CLIP ViT-B/32 | 88M | 83.0% | 43.1% |
+| Supervised ResNet-18 | 11.2M | 83.7% | 45.5% |
+| LeJEPA | 11.2M | 80.4% | 42.8% |
+| LeWM (official code) | 1.26M | 64.9% | 40.0% |
+| **WAE (ours)** | 1.08M | **88.7%** | **81.5%** |
+
+On a static task such as recognizing the scene, DINOv2, CLIP, the supervised model, LeJEPA, and WAE all land between 89% and 92%. But when objects look the same and differ only in their physics, the other models stay at 40–46% even with the force given to them, while WAE reaches 81.5%.
 
 ---
 
-## 3. A Unifying Theory of External Anchoring
+## What makes WAE learn this?
 
-Why do static-image encoders require `SIGReg`, EMA momentum teachers, or contrastive negatives at all? Because an isolated photograph $u_t$ contains no exogenous structured intervention $a_t$ living outside the encoder's parameter space. Without an external anchor, minimizing self-prediction loss trivially collapses every image to a constant vector.
+To rule out differences in architecture, we trained 7 versions on **the same 0.87M-parameter encoder**, changing one thing at a time:
 
-Viewing representation learning through the physical transition $x_{t+1} = F(x_t, a_t; \phi)$ unifies seemingly separate paradigms by their choice of **external anchor $a$**:
+| Version | What changed | Interaction phase | Hidden physics |
+| :--- | :--- | :---: | :---: |
+| **WAE** | — | **88.7%** | **81.5%** |
+| WAE + SIGReg | add a distributional regularizer | 88.0% | 39.0% |
+| Vision only | remove the actions | 67.7% | 42.2% |
+| Shuffled actions | actions no longer match the video | 67.6% | 30.1% |
+| Pixel autoencoder | reconstruct pixels instead | 75.5% | 46.0% |
+| LeWM (official) | forward prediction only + SIGReg | 64.9% | 40.0% |
+| Random encoder | no training | 65.8% | 43.5% |
 
-| Paradigm | External Anchor $a$ | Needs `SIGReg` / EMA? | What Structure Emerges? | Blind Spot |
+What this shows:
+
+1. **The actions have to be real.** Removing or shuffling them costs about 21 points on interaction phase, and hidden physics falls to 30–42%, below an untrained random encoder (43.5%). What the model learns comes from the correspondence between actions and frames.
+2. **The distributional regularizer hurts.** Adding `SIGReg` alone drops hidden physics from 81.5% to 39.0%. The regularizer spreads the representation out to fill a Gaussian ball (effective rank rises from 16.7 to 49.2), filling it with background information unrelated to physics.
+3. **Reconstructing pixels is not understanding physics.** The pixel autoencoder recognizes scenes and shapes well, but it memorizes the image itself and fails on hidden physics.
+4. **Forward prediction alone is not enough.** LeWM only learns "given the action, predict the next frame." The next frame usually looks much like the current one, so the model can lower its error without paying much attention to the action, and it ends up insensitive to actions.
+
+### A probe also misses a "folded" map
+
+In the TwoRoom navigation environment from our paper (two rooms separated by a wall), a model trained with `SIGReg` still reads out position with a linear-probe R² of 0.911, so its representation looks fine. In fact it places points on opposite sides of the wall next to each other (the cross-wall folding rate rises from 0.07% to 10.1%), and planning with it succeeds 27.3% of the time instead of 89.3%. The probe score alone gives no sign of the problem.
+
+---
+
+## Another view: every method looks for an external anchor
+
+If an encoder only predicts its own outputs, the easiest solution is to map every image to the same point (collapse). The ways different methods avoid collapse can be read as choosing different external anchors:
+
+| Method | External anchor | Needs extra anti-collapse? | What it learns | What it misses |
 | :--- | :--- | :---: | :--- | :--- |
-| **`LeJEPA` / `DINO`** | None (static multi-crop) | Yes (`SIGReg` / EMA) | View-invariant object clusters | Erases spatial geometry & dynamics |
-| **Instance Disc. / `SimCLR`** | Discrete Image ID | Negatives / temp | Instance separation | No continuous spatial or physical metric |
-| **`CLIP`** | Natural Language | **No** | Strong semantic nouns (`85.0%`) | Captions omit 3D motion & force laws (`+0.048` geom, `43.1%` physics) |
-| **`WAE` (Ours)** | Physical Interventions | **No ($\lambda_{\mathrm{reg}} \equiv 0$)** | Compact geometry (`+0.226`), scenes (`90.9%`), affordances (`88.7%`), hidden laws (`81.5%`) | Requires interactive / dynamic observation |
+| LeJEPA / DINO | none (crops of one image) | yes (SIGReg / EMA) | object categories | position, dynamics |
+| SimCLR | image identity | yes (negatives) | telling images apart | a continuous spatial metric |
+| CLIP | text captions | no | strong semantic categories | text rarely describes motion or force |
+| **WAE** | physical actions | no | space, interaction, hidden physics | needs data with actions |
 
-Notice in particular that **`CLIP` is naturally a language-anchored encoder**: because text embeddings sit outside the visual encoder's parameter space as an immutable external target, `CLIP` prevents visual collapse without `SIGReg` or EMA teachers—the exact same anti-collapse principle that powers `WAE`. The difference lies in what information the anchor carries: language anchors semantic nouns, whereas **physical actions anchor geometry, affordances, and causal dynamics**—out of which object categories emerge naturally as a consequence of how objects behave under interaction.
+Seen this way, CLIP is a *language-anchored encoder*: the text lies outside the visual encoder and the model cannot change it, so CLIP also needs no extra anti-collapse machinery. The difference is what the anchor carries. Text tells the model *what something is*; actions tell it *where it is, how it moves, and what happens when it is pushed*.
 
 ---
 
-## Conclusion
+## Limitations
 
-**Static ImageNet accuracy measures view-invariant noun clustering—it does not demonstrate that a model can learn a good world representation space.** Evaluating encoders without geometry, topology, or physical dynamics systematically rewards objectives that discard the very spatial and causal structure required to act in the real world. Grounding representation learning in external physical interactions (`WAE`) removes collapse without distributional distortion, allowing compact geometry, high-accuracy scene recognition, physical affordances, and dynamical laws to emerge together.
+- WAE's ImageNet classification score is clearly lower than the other models' (25.6%). The claim of this post is not that WAE classifies better, but that classification accuracy does not measure representation quality.
+- When regressing the pixel coordinates of the robot's end effector on LIBERO, DINOv2 with 224×224 inputs (R² 0.963) is more precise than WAE with 64×64 inputs (0.825).
+- WAE needs data with actions; for collections of static photos it offers no advantage.
+
+## Closing
+
+ImageNet classification measures whether a model can recognize *what* something is, not whether it understands *where* things are and *how* they move. Choosing representations by classification score alone systematically favors methods that throw away spatial and physical information. Anchoring representation learning to real actions lets a very small model learn spatial position, interaction state, and hidden physical laws together.
 
 ---
 
