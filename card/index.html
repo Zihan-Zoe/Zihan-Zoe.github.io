@@ -54,6 +54,11 @@
     background: var(--navy);
     overflow: hidden;
   }
+  .card-banner picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
   .card-banner img {
     width: 100%;
     height: 100%;
@@ -72,6 +77,10 @@
   }
   .avatar-btn {
     position: relative;
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    line-height: 0;
     width: 132px;
     height: 132px;
     border-radius: 50%;
@@ -89,11 +98,19 @@
   }
   .avatar-inner {
     position: relative;
+    display: block;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     overflow: hidden;
     background: #FFFFFF;
+  }
+  .avatar-inner picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .avatar-inner img {
     position: absolute;
