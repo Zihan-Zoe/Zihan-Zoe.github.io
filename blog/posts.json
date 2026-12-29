@@ -1,5 +1,40 @@
 [
   {
+    "slug": "physwall-skydive-real-time-physics",
+    "date": "2026-12-29",
+    "category": "world-models",
+    "readingTime": {
+      "en": "7 min read",
+      "zh": "约 7 分钟阅读"
+    },
+    "title": {
+      "en": "OpenAI Skydive Knows Physics. Why Can't It Balance a Pole?",
+      "zh": "OpenAI Skydive 懂物理，为什么还是扶不住一根倒立摆？"
+    },
+    "subtitle": {
+      "en": "PhysWall-Bench: the four walls frontier multimodal agents hit in real-time physical control, and why a 1.9M-parameter world model crosses them",
+      "zh": "PhysWall-Bench：前沿多模态智能体在实时物理控制上撞到的四堵墙，以及一个 1.9M 参数的世界模型为什么能越过去"
+    },
+    "summary": {
+      "en": "With time paused and exact state given, OpenAI Skydive solves swing-up, blackout balance, and icy braking. In real time it scores 0% on every dynamic task, and so do humans and an exact-state oracle with delay. We take the failure apart into bandwidth, occlusion, momentum, and pixel-to-velocity walls, and show how a small local world model that predicts forward crosses them.",
+      "zh": "暂停时间、给出精确状态，OpenAI Skydive 能解出起摆、盲区平衡和冰面刹车；时间一流动，它在所有动态任务上都是 0%，人类和加了延迟的精确状态 Oracle 也一样。我们把失败拆成带宽、遮挡、动量和像素到速度四堵墙，并说明一个能往前推演的本地小世界模型怎样越过它们。"
+    },
+    "tags": {
+      "en": [
+        "World Models",
+        "Real-Time Control",
+        "OpenAI Skydive",
+        "VAJP"
+      ],
+      "zh": [
+        "世界模型",
+        "实时控制",
+        "OpenAI Skydive",
+        "VAJP"
+      ]
+    }
+  },
+  {
     "slug": "wae-image-classification",
     "date": "2026-12-23",
     "category": "world-models",
@@ -20,8 +55,18 @@
       "zh": "ImageNet 分类分数越高的方法，往往越记不住“东西在哪、怎么动”。我们对比 DINOv2、CLIP、有监督 ImageNet、LeJEPA、LeWM 和一个用动作训练的小模型 WAE，在分类、空间位置、机器人交互阶段和隐藏物理规律上逐项测试，并用“外部锚点”解释这些结果。"
     },
     "tags": {
-      "en": ["World Models", "Representation Learning", "ImageNet Counterexample", "WAE"],
-      "zh": ["世界模型", "表征学习", "ImageNet 反例", "WAE"]
+      "en": [
+        "World Models",
+        "Representation Learning",
+        "ImageNet Counterexample",
+        "WAE"
+      ],
+      "zh": [
+        "世界模型",
+        "表征学习",
+        "ImageNet 反例",
+        "WAE"
+      ]
     }
   }
 ]
