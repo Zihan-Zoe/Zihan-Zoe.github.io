@@ -1,5 +1,40 @@
 [
   {
+    "slug": "wae-five-sciences",
+    "date": "2026-12-29",
+    "category": "world-models",
+    "readingTime": {
+      "en": "9 min read",
+      "zh": "约 9 分钟阅读"
+    },
+    "title": {
+      "en": "One Anchor, Five Sciences: Taking World Models Beyond Robots",
+      "zh": "同一个锚点，五个学科：让世界模型走出机器人"
+    },
+    "subtitle": {
+      "en": "How World-Anchored Encoders replace distributional regularizers with external interventions across mechanics, virtual cells, neuroscience, weather, and turbulence",
+      "zh": "World-Anchored Encoders 如何用“外部干预”代替分布正则，在力学、虚拟细胞、神经科学、气象和湍流上训练同一类模型"
+    },
+    "summary": {
+      "en": "Robots have actions, cells have gene perturbations, neurons have stimuli, the atmosphere has sunlight, and fluids have forcing. Anchoring the encoder to these external interventions prevents collapse without SIGReg, lets one bidirectional model answer forward, hindcast, infilling, and inverse questions, and scales to a single 5-in-1 Omni-WAE core.",
+      "zh": "机器人有动作，细胞有基因扰动，神经元有刺激，大气有太阳辐射，流体有外力。用这些外部干预锚定编码器，不需要 SIGReg 就能避免塌缩；一个双向模型同时回答前向、回溯、填补和逆向问题，并能扩展成单个 5 合 1 的 Omni-WAE。"
+    },
+    "tags": {
+      "en": [
+        "World Models",
+        "AI for Science",
+        "WAE",
+        "Omni-WAE"
+      ],
+      "zh": [
+        "世界模型",
+        "AI for Science",
+        "WAE",
+        "Omni-WAE"
+      ]
+    }
+  },
+  {
     "slug": "sigreg-tworoom-folding",
     "date": "2026-12-29",
     "category": "world-models",
