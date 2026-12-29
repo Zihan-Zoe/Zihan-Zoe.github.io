@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zihan Jin · Contact Card</title>
+<meta name="description" content="Contact card for Zihan Jin — Ph.D. Student at the University of Southern California (USC).">
+<meta property="og:title" content="Zihan Jin · Contact Card">
+<meta property="og:description" content="Ph.D. Student in Biomedical Engineering at USC · AI × Brain">
+<meta property="og:image" content="https://zihan-zoe.github.io/assets/og-ip.jpg">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E1B3A;
+    --violet: #6A4DF0;
+    --violet-glow: #7B61FF;
+    --label: #5A3FE0;
+    --sakura: #F7A8D8;
+    --sky: #8CD6FF;
+    --pale: #F6F2FF;
+    --border: #E6DEFF;
+    --muted: #5B5677;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(520px 320px at 85% 6%, rgba(123, 97, 255, 0.10), transparent 72%),
+      radial-gradient(460px 280px at 12% 10%, rgba(247, 168, 216, 0.14), transparent 70%),
+      #FFFFFF;
+    color: var(--navy);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 20px 52px;
+  }
+  .card-shell {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 18px 46px rgba(30, 27, 58, 0.09);
+  }
+  .card-banner {
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .card-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-body {
+    padding: 0 26px 30px;
+  }
+  .avatar-wrap {
+    margin-top: -66px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .avatar-btn {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    padding: 4px;
+    border: 0;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--violet-glow), var(--sakura), var(--sky));
+    box-shadow: 0 0 0 4px #FFFFFF, 0 12px 28px rgba(106, 77, 240, 0.24);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    flex-shrink: 0;
+  }
+  .avatar-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 0 4px #FFFFFF, 0 16px 34px rgba(123, 97, 255, 0.32);
+  }
+  .avatar-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .avatar-inner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+  }
+  .avatar-inner img.chibi {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  .avatar-btn:hover .avatar-inner img.portrait,
+  .avatar-btn.is-chibi .avatar-inner img.portrait {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  .avatar-btn:hover .avatar-inner img.chibi,
+  .avatar-btn.is-chibi .avatar-inner img.chibi {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  .avatar-hint {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--label);
+    background: var(--pale);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    user-select: none;
+  }
+  h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    margin-top: 16px;
+    line-height: 1.18;
+  }
+  .role {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-glow) 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(106, 77, 240, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(106, 77, 240, 0.30);
+  }
+  .save svg { width: 19px; height: 19px; flex: none; }
+  ul {
+    list-style: none;
+    margin-top: 22px;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+  li {
+    border-bottom: 1px solid #F2EDFF;
+  }
+  li:last-child { border-bottom: 0; }
+  li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 4px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.16s ease;
+  }
+  li a span.sub {
+    color: var(--label);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  li a:hover,
+  li a:hover span.sub {
+    color: var(--violet);
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card-shell">
+    <div class="card-banner">
+      <picture>
+        <source srcset="../assets/ip-banner.webp" type="image/webp">
+        <img src="../assets/ip-banner.jpg" alt="Zihan Jin — AI × Brain × Research × Life">
+      </picture>
+    </div>
+    <div class="card-body">
+      <div class="avatar-wrap">
+        <button class="avatar-btn" type="button" id="avatar-toggle" aria-label="Switch avatar style between portrait and chibi" aria-pressed="false">
+          <span class="avatar-inner">
+            <picture>
+              <source srcset="../assets/ip-avatar.webp" type="image/webp">
+              <img class="portrait" src="../assets/ip-avatar.jpg" alt="Zihan Jin illustrated butterfly portrait">
+            </picture>
+            <picture>
+              <source srcset="../assets/ip-chibi.webp" type="image/webp">
+              <img class="chibi" src="../assets/ip-chibi.jpg" alt="Zihan Jin chibi avatar hugging starry cat">
+            </picture>
+          </span>
+        </button>
+        <span class="avatar-hint">AI × Brain</span>
+      </div>
+
+      <h1>Zihan Jin</h1>
+      <p class="role">Ph.D. Student · Biomedical Engineering<br>University of Southern California · Los Angeles, CA</p>
+
+      <a class="save" href="zihan-jin.vcf" type="text/vcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Save contact
+      </a>
+
+      <ul>
+        <li><a href="../blog/"><span>Research Blog</span><span class="sub">zihan-zoe.github.io/blog →</span></a></li>
+        <li><a href="mailto:zihanjin@usc.edu"><span>Email</span><span class="sub">zihanjin@usc.edu</span></a></li>
+        <li><a href="https://github.com/Zihan-Zoe" target="_blank" rel="noopener"><span>GitHub</span><span class="sub">@Zihan-Zoe</span></a></li>
+        <li><a href="https://www.linkedin.com/in/zihanjin-neuroai" target="_blank" rel="noopener"><span>LinkedIn</span><span class="sub">zihanjin-neuroai</span></a></li>
+        <li><a href="https://x.com/ZihanJin423" target="_blank" rel="noopener"><span>X / Twitter</span><span class="sub">@ZihanJin423</span></a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<script>
+  (function () {
+    var btn = document.getElementById('avatar-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var active = btn.classList.toggle('is-chibi');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  })();
+</script>
+</body>
+</html>
