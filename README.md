@@ -18,4 +18,5 @@ The QR code encodes only the stable address, so changing a paper's `url` never c
 
 1. Add Markdown files `blog/posts/<slug>.en.md` and `blog/posts/<slug>.zh.md` (supports GitHub-Flavored Markdown, figures, tables, and KaTeX LaTeX math).
 2. Add an entry for `<slug>` to `blog/posts.json`.
-3. Commit and push.
+3. Regenerate RSS feeds: `python tools/build_feed.py` (updates `blog/feed.xml` and `blog/feed.zh.xml`).
+4. Commit and push.

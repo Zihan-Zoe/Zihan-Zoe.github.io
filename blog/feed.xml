@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zihan Jin · Blog &amp; Research Notes (AI × Brain)</title>
+    <link>https://zihan-zoe.github.io/blog/</link>
+    <description>Bilingual research notes and experimental essays on physical world models, computational neuroscience, neural interfaces, and agentic systems.</description>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 29 Dec 2026 11:18:22 +0000</lastBuildDate>
+    <atom:link href="https://zihan-zoe.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Why Did Adding SIGReg Fold TwoRoom Through the Wall?</title>
+      <link>https://zihan-zoe.github.io/blog/post.html?slug=sigreg-tworoom-folding</link>
+      <guid isPermaLink="true">https://zihan-zoe.github.io/blog/post.html?slug=sigreg-tworoom-folding</guid>
+      <pubDate>Tue, 29 Dec 2026 12:59:00 +0000</pubDate>
+      <description>Debugging a world model whose probe looked fine but whose planning failed, and why short training windows hid the problem — With SIGReg, a linear probe still reads position at R² 0.947, yet planning on TwoRoom drops from 92% to 54%. Drawing the latent space shows rooms folded across the wall, but the real casualty is inverse dynamics (R² 0.04 vs 0.68). The failure only appears when training on full trajectories, not on short windows.</description>
+      <category>World Models</category>
+      <category>Representation Collapse</category>
+      <category>SIGReg</category>
+      <category>WAE</category>
+    </item>
+    <item>
+      <title>OpenAI Skydive Knows Physics. Why Can't It Balance a Pole?</title>
+      <link>https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics</link>
+      <guid isPermaLink="true">https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics</guid>
+      <pubDate>Tue, 29 Dec 2026 12:58:00 +0000</pubDate>
+      <description>PhysWall-Bench: the four walls frontier multimodal agents hit in real-time physical control, and why a 1.9M-parameter world model crosses them — With time paused and exact state given, OpenAI Skydive solves swing-up, blackout balance, and icy braking. In real time it scores 0% on every dynamic task, and so do humans and an exact-state oracle with delay. We take the failure apart into bandwidth, occlusion, momentum, and pixel-to-velocity walls, and show how a small local world model that predicts forward crosses them.</description>
+      <category>World Models</category>
+      <category>Real-Time Control</category>
+      <category>OpenAI Skydive</category>
+      <category>VAJP</category>
+    </item>
+    <item>
+      <title>Why High Static ImageNet Accuracy Does Not Mean a Model Can Learn a Good World Representation Space</title>
+      <link>https://zihan-zoe.github.io/blog/post.html?slug=wae-image-classification</link>
+      <guid isPermaLink="true">https://zihan-zoe.github.io/blog/post.html?slug=wae-image-classification</guid>
+      <pubDate>Wed, 23 Dec 2026 12:57:00 +0000</pubDate>
+      <description>Empirical Counterexamples Across DINOv2 (142M), CLIP (400M), Supervised ImageNet, LeJEPA, and World-Anchored Encoders (WAE) — Models that score highest on ImageNet tend to forget where things are and how they move. Across DINOv2, CLIP, supervised ImageNet, LeJEPA, LeWM, and a small action-trained WAE, we compare classification with spatial position, robot interaction phase, and hidden physical laws, and explain the results through the external anchor each method uses.</description>
+      <category>World Models</category>
+      <category>Representation Learning</category>
+      <category>ImageNet Counterexample</category>
+      <category>WAE</category>
+    </item>
+  </channel>
+</rss>

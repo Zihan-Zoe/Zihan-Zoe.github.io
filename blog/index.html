@@ -12,6 +12,8 @@
 <meta property="og:image" content="https://zihan-zoe.github.io/assets/og-ip.jpg">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Zihan Jin · Blog (EN)" href="https://zihan-zoe.github.io/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Zihan Jin · 博客 (中文)" href="https://zihan-zoe.github.io/blog/feed.zh.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -265,6 +267,65 @@
     max-width: 700px;
     font-size: 15.6px;
     color: var(--ink-soft);
+  }
+  .follow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .follow-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 11px;
+    background: rgba(22, 18, 48, 0.76);
+    border: 1px solid rgba(191, 167, 255, 0.28);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.4px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(6, 4, 18, 0.28);
+    transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .follow-chip svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--violet-bright); }
+  .follow-chip:hover {
+    border-color: var(--sakura);
+    background: rgba(45, 38, 88, 0.88);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .follow-chip.primary {
+    background: linear-gradient(135deg, var(--violet) 0%, #986BFF 60%, #C678DD 100%);
+    border-color: rgba(247, 168, 216, 0.50);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 8px 22px rgba(123, 97, 255, 0.40);
+  }
+  .follow-chip.primary svg { color: #FFFFFF; }
+  .follow-chip.primary:hover {
+    background: linear-gradient(135deg, #8B73FF 0%, #AA7DFF 60%, #F7A8D8 100%);
+    border-color: var(--cream);
+    color: #FFFFFF;
+  }
+  .follow-chip.xhs {
+    background: rgba(255, 58, 94, 0.14);
+    border-color: rgba(255, 118, 146, 0.42);
+    color: #FFE4EC;
+  }
+  .follow-chip.xhs svg { color: #FF7593; }
+  .follow-chip.xhs:hover {
+    background: rgba(255, 58, 94, 0.26);
+    border-color: #FF8FA8;
+    color: #FFFFFF;
+  }
+  .follow-chip .chip-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    opacity: 0.9;
   }
 
   /* ---------- Filter Bar ---------- */
@@ -605,6 +666,29 @@
     <p class="lead lang-zh">
       记录关于物理世界模型、计算神经科学、神经接口与智能体系统的深度技术笔记、实验洞察与研究随笔。
     </p>
+    <div class="follow-row">
+      <a class="follow-chip primary" href="https://x.com/ZihanJin423" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span class="lang-en">Follow @ZihanJin423 on X</span>
+        <span class="lang-zh">关注 X @ZihanJin423</span>
+      </a>
+      <button class="follow-chip xhs lang-zh" type="button" data-copy-xhs="928010301" title="点击复制小红书号，打开小红书搜索关注">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M9 7.5h6M9 11h4.5"/></svg>
+        <span class="xhs-label">小红书：Zoey_Jin · <span class="chip-id">928010301</span></span>
+      </button>
+      <a class="follow-chip lang-en" href="feed.xml" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <span>RSS Feed</span>
+      </a>
+      <a class="follow-chip lang-zh" href="feed.zh.xml" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <span>RSS 订阅</span>
+      </a>
+      <a class="follow-chip" href="https://github.com/Zihan-Zoe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -691,6 +775,8 @@
     </div>
     <div class="footer-links">
       <a href="./"><span class="lang-en">Blog</span><span class="lang-zh">博客</span></a>
+      <a href="feed.xml" class="lang-en" target="_blank" rel="noopener">RSS</a>
+      <a href="feed.zh.xml" class="lang-zh" target="_blank" rel="noopener">RSS 订阅</a>
       <a href="mailto:zihanjin@usc.edu"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
       <a href="https://github.com/Zihan-Zoe" target="_blank" rel="noopener">GitHub</a>
       <a href="https://x.com/ZihanJin423" target="_blank" rel="noopener">X / Twitter</a>
@@ -819,6 +905,23 @@
     });
 
     applyLang(root.getAttribute('data-lang') || 'en', false);
+
+    document.querySelectorAll('[data-copy-xhs]').forEach(function (btn) {
+      var label = btn.querySelector('.xhs-label');
+      var origHtml = label ? label.innerHTML : '';
+      var timer = null;
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-copy-xhs') || '928010301';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(id).catch(function () {});
+        }
+        if (label) {
+          label.textContent = '✓ 已复制小红书号 ' + id + '（打开小红书搜索）';
+          clearTimeout(timer);
+          timer = setTimeout(function () { label.innerHTML = origHtml; }, 2600);
+        }
+      });
+    });
 
     fetch('posts.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : []; })

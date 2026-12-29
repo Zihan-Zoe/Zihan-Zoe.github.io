@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zihan Jin · 博客与研究笔记 (AI × 脑科学)</title>
+    <link>https://zihan-zoe.github.io/blog/?lang=zh</link>
+    <description>关于物理世界模型、计算神经科学、神经接口与智能体系统的中英双语技术笔记与实验复盘。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 29 Dec 2026 11:18:22 +0000</lastBuildDate>
+    <atom:link href="https://zihan-zoe.github.io/blog/feed.zh.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>加了 SIGReg，TwoRoom 为什么被折穿了？</title>
+      <link>https://zihan-zoe.github.io/blog/post.html?slug=sigreg-tworoom-folding&amp;lang=zh</link>
+      <guid isPermaLink="true">https://zihan-zoe.github.io/blog/post.html?slug=sigreg-tworoom-folding&amp;lang=zh</guid>
+      <pubDate>Tue, 29 Dec 2026 12:59:00 +0000</pubDate>
+      <description>一次“探针分数很好、规划却失败”的排查，以及为什么短窗口让我们一开始没发现问题 — 加了 SIGReg 后，线性探针读位置的 R² 仍有 0.947，TwoRoom 规划成功率却从 92% 掉到 54%。把隐空间画出来，能看到墙两边被折到一起，但真正坏掉的是逆动力学（R² 0.04 对 0.68）。而且这个问题只在整条轨迹训练时出现，短窗口下看不出来。</description>
+      <category>世界模型</category>
+      <category>表征塌缩</category>
+      <category>SIGReg</category>
+      <category>WAE</category>
+    </item>
+    <item>
+      <title>OpenAI Skydive 懂物理，为什么还是扶不住一根倒立摆？</title>
+      <link>https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics&amp;lang=zh</link>
+      <guid isPermaLink="true">https://zihan-zoe.github.io/blog/post.html?slug=physwall-skydive-real-time-physics&amp;lang=zh</guid>
+      <pubDate>Tue, 29 Dec 2026 12:58:00 +0000</pubDate>
+      <description>PhysWall-Bench：前沿多模态智能体在实时物理控制上撞到的四堵墙，以及一个 1.9M 参数的世界模型为什么能越过去 — 暂停时间、给出精确状态，OpenAI Skydive 能解出起摆、盲区平衡和冰面刹车；时间一流动，它在所有动态任务上都是 0%，人类和加了延迟的精确状态 Oracle 也一样。我们把失败拆成带宽、遮挡、动量和像素到速度四堵墙，并说明一个能往前推演的本地小世界模型怎样越过它们。</description>
+      <category>世界模型</category>
+      <category>实时控制</category>
+      <category>OpenAI Skydive</category>
+      <category>VAJP</category>
+    </item>
+    <item>
+      <title>为什么静态 ImageNet 跑分高，不代表模型有能力学出好的世界表征空间？</title>
+      <link>https://zihan-zoe.github.io/blog/post.html?slug=wae-image-classification&amp;lang=zh</link>
+      <guid isPermaLink="true">https://zihan-zoe.github.io/blog/post.html?slug=wae-image-classification&amp;lang=zh</guid>
+      <pubDate>Wed, 23 Dec 2026 12:57:00 +0000</pubDate>
+      <description>横跨 DINOv2（1.42 亿图）、CLIP（4 亿图文对）、有监督 ImageNet、LeJEPA 与世界锚定编码器（WAE）的系统性实证反证 — ImageNet 分类分数越高的方法，往往越记不住“东西在哪、怎么动”。我们对比 DINOv2、CLIP、有监督 ImageNet、LeJEPA、LeWM 和一个用动作训练的小模型 WAE，在分类、空间位置、机器人交互阶段和隐藏物理规律上逐项测试，并用“外部锚点”解释这些结果。</description>
+      <category>世界模型</category>
+      <category>表征学习</category>
+      <category>ImageNet 反例</category>
+      <category>WAE</category>
+    </item>
+  </channel>
+</rss>
