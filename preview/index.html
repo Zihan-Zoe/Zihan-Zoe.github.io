@@ -551,7 +551,50 @@
     line-height: 1.7;
   }
 
-  /* ---------- Interactive Showcase Grid ---------- */
+  /* ---------- Interactive Showcase Filter Bar & Grid ---------- */
+  .project-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn {
+    cursor: pointer;
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(22, 18, 48, 0.72);
+    color: var(--muted);
+    transition: all 0.16s ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--sakura);
+    color: var(--ink);
+    background: rgba(45, 38, 88, 0.86);
+  }
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--violet) 0%, #986BFF 60%, #C678DD 100%);
+    border-color: rgba(247, 168, 216, 0.48);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(123, 97, 255, 0.36);
+  }
+  .project-count {
+    font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+    font-size: 12.5px;
+    color: var(--muted-dim);
+  }
+  .showcase-card[hidden] { display: none !important; }
   .showcase-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -923,8 +966,36 @@
       <span class="section-sub lang-en">Interactive demos, leaderboards, open code, and presentation media</span>
       <span class="section-sub lang-zh">交互演示、评测排行榜、开源代码与学术报告视频</span>
     </div>
-    <div class="showcase-grid">
-      <a class="showcase-card" href="https://github.com/Zihan-Zoe/WAE-Robot" target="_blank" rel="noopener">
+    <div class="project-toolbar">
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+        <button class="filter-btn active" type="button" data-proj-filter="all" aria-selected="true">
+          <span class="lang-en">All</span>
+          <span class="lang-zh">全部</span>
+        </button>
+        <button class="filter-btn" type="button" data-proj-filter="embodied" aria-selected="false">
+          <span class="lang-en">Embodied</span>
+          <span class="lang-zh">具身智能</span>
+        </button>
+        <button class="filter-btn" type="button" data-proj-filter="ai4science" aria-selected="false">
+          <span>AI4Science</span>
+        </button>
+        <button class="filter-btn" type="button" data-proj-filter="neuroscience" aria-selected="false">
+          <span class="lang-en">Neuroscience</span>
+          <span class="lang-zh">神经科学</span>
+        </button>
+        <button class="filter-btn" type="button" data-proj-filter="benchmark" aria-selected="false">
+          <span class="lang-en">Benchmark</span>
+          <span class="lang-zh">评测基准</span>
+        </button>
+        <button class="filter-btn" type="button" data-proj-filter="agent-llm" aria-selected="false">
+          <span class="lang-en">Agent / LLM</span>
+          <span class="lang-zh">智能体 / LLM</span>
+        </button>
+      </div>
+      <span class="project-count" id="project-count"></span>
+    </div>
+    <div class="showcase-grid" id="showcase-grid">
+      <a class="showcase-card" data-cats="embodied" href="https://github.com/Zihan-Zoe/WAE-Robot" target="_blank" rel="noopener">
         <div>
           <span class="showcase-tag lang-en">Embodied JEPA · Track 1 #1</span>
           <span class="showcase-tag lang-zh">具身世界模型 · 榜单第一</span>
@@ -936,10 +1007,10 @@
         <span class="showcase-go lang-en">View code &amp; results →</span>
         <span class="showcase-go lang-zh">查看代码与结果 →</span>
       </a>
-      <a class="showcase-card" href="https://zihan-zoe.github.io/World-Anchored-Encoders/" target="_blank" rel="noopener">
+      <a class="showcase-card" data-cats="ai4science neuroscience" href="https://zihan-zoe.github.io/World-Anchored-Encoders/" target="_blank" rel="noopener">
         <div>
-          <span class="showcase-tag lang-en">AI for Science · 5 Domains</span>
-          <span class="showcase-tag lang-zh">科学世界模型 · 五大领域</span>
+          <span class="showcase-tag lang-en">AI4Science · Neuroscience · 5 Domains</span>
+          <span class="showcase-tag lang-zh">AI4Science · 神经科学 · 五大领域</span>
           <h3 class="lang-en">World-Anchored Encoders (Omni-WAE)</h3>
           <h3 class="lang-zh">World-Anchored Encoders：跨学科统一物理世界模型</h3>
           <p class="lang-en">Zero-regularizer physical representation learning across classical mechanics, virtual cells, systems neuroscience, global weather, and turbulent fluids.</p>
@@ -948,10 +1019,10 @@
         <span class="showcase-go lang-en">Explore project page →</span>
         <span class="showcase-go lang-zh">查看项目页 →</span>
       </a>
-      <a class="showcase-card" href="https://zihan-zoe.github.io/VA-Joint-Predictor/" target="_blank" rel="noopener">
+      <a class="showcase-card" data-cats="embodied" href="https://zihan-zoe.github.io/VA-Joint-Predictor/" target="_blank" rel="noopener">
         <div>
-          <span class="showcase-tag lang-en">World Model · Open Code</span>
-          <span class="showcase-tag lang-zh">世界模型 · 开源代码</span>
+          <span class="showcase-tag lang-en">Embodied World Model · Open Code</span>
+          <span class="showcase-tag lang-zh">具身世界模型 · 开源代码</span>
           <h3 class="lang-en">VAJP: Masked Video–Action JEPA</h3>
           <h3 class="lang-zh">VAJP：掩码视频-动作联合预测世界模型</h3>
           <p class="lang-en">One bidirectional masked Transformer checkpoint for forward rollout, inverse action inference, millisecond single-pass control, and physical adaptation.</p>
@@ -960,10 +1031,10 @@
         <span class="showcase-go lang-en">Explore project page →</span>
         <span class="showcase-go lang-zh">查看项目页 →</span>
       </a>
-      <a class="showcase-card" href="https://zihan-zoe.github.io/PhysWall-Bench/" target="_blank" rel="noopener">
+      <a class="showcase-card" data-cats="benchmark embodied agent-llm" href="https://zihan-zoe.github.io/PhysWall-Bench/" target="_blank" rel="noopener">
         <div>
-          <span class="showcase-tag lang-en">Interactive Benchmark · Leaderboard</span>
-          <span class="showcase-tag lang-zh">交互基准 · 排行榜</span>
+          <span class="showcase-tag lang-en">Benchmark · Embodied · VLM/LLM Agents</span>
+          <span class="showcase-tag lang-zh">评测基准 · 具身控制 · VLM/LLM 智能体</span>
           <h3>PhysWall-Bench</h3>
           <p class="lang-en">Real-time physical hard walls vs. time-frozen reasoning across continuous visual servoing tasks, live replays, and full model leaderboard.</p>
           <p class="lang-zh">对比实时连续视觉伺服中的物理硬墙与暂停时间推理，包含实机回放演示与完整模型评测排行榜。</p>
@@ -971,10 +1042,10 @@
         <span class="showcase-go lang-en">Explore project page →</span>
         <span class="showcase-go lang-zh">查看项目页 →</span>
       </a>
-      <a class="showcase-card" href="https://zihan-zoe.github.io/PreplayWM/" target="_blank" rel="noopener">
+      <a class="showcase-card" data-cats="embodied" href="https://zihan-zoe.github.io/PreplayWM/" target="_blank" rel="noopener">
         <div>
-          <span class="showcase-tag lang-en">JEPA Planning · 13 OOD Suites</span>
-          <span class="showcase-tag lang-zh">JEPA 规划 · 13 套 OOD 基准</span>
+          <span class="showcase-tag lang-en">Embodied JEPA Planning · 13 OOD Suites</span>
+          <span class="showcase-tag lang-zh">具身 JEPA 规划 · 13 套 OOD 基准</span>
           <h3 class="lang-en">PREPLAY for Frozen JEPA World Models</h3>
           <h3 class="lang-zh">PREPLAY：面向冻结 JEPA 世界模型的双向规划器</h3>
           <p class="lang-en">Bidirectional feasibility-tested latent planning with zero retraining, 1,400× fewer world-model calls, and zero-shot obstacle avoidance.</p>
@@ -983,10 +1054,10 @@
         <span class="showcase-go lang-en">Explore project page →</span>
         <span class="showcase-go lang-zh">查看项目页 →</span>
       </a>
-      <a class="showcase-card" href="../v/iab2026/">
+      <a class="showcase-card" data-cats="agent-llm benchmark" href="../v/iab2026/">
         <div>
-          <span class="showcase-tag lang-en">NeurIPS 2026 IAB · Video &amp; Poster</span>
-          <span class="showcase-tag lang-zh">NeurIPS 2026 IAB · 演讲视频与海报</span>
+          <span class="showcase-tag lang-en">Agent / LLM · Benchmark · NeurIPS 2026 IAB</span>
+          <span class="showcase-tag lang-zh">智能体 / LLM · 评测 · NeurIPS 2026 IAB</span>
           <h3>The Same Skill, a Different Harness</h3>
           <p class="lang-en">Captioned presentation video and downloadable poster tracing how execution harnesses reshape agent skill gains and error recovery.</p>
           <p class="lang-zh">带字幕的学术演讲视频与可下载海报，系统追踪执行框架（Harness）如何重塑智能体技能增益与错误恢复。</p>
@@ -1060,6 +1131,27 @@
       zh: 'Zihan Jin · AI × 脑科学'
     };
 
+    var projFilterBtns = document.querySelectorAll('[data-proj-filter]');
+    var projCards = document.querySelectorAll('#showcase-grid .showcase-card');
+    var projCountEl = document.getElementById('project-count');
+    var currentProjFilter = 'all';
+
+    function renderProjFilter() {
+      var shown = 0;
+      projCards.forEach(function (card) {
+        var cats = (card.getAttribute('data-cats') || '').split(/\s+/).filter(Boolean);
+        var visible = currentProjFilter === 'all' || cats.indexOf(currentProjFilter) !== -1;
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      if (projCountEl) {
+        var isZh = root.getAttribute('data-lang') === 'zh';
+        projCountEl.textContent = isZh
+          ? (shown + ' 个项目')
+          : (shown + (shown === 1 ? ' project' : ' projects'));
+      }
+    }
+
     function applyLang(lang, persist) {
       var safe = lang === 'zh' ? 'zh' : 'en';
       root.setAttribute('data-lang', safe);
@@ -1073,6 +1165,7 @@
       if (persist) {
         try { localStorage.setItem('zihan-site-lang', safe); } catch (e) {}
       }
+      renderProjFilter();
     }
 
     applyLang(root.getAttribute('data-lang') || 'en', false);
@@ -1080,6 +1173,18 @@
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyLang(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+
+    projFilterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentProjFilter = btn.getAttribute('data-proj-filter') || 'all';
+        projFilterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderProjFilter();
       });
     });
 
