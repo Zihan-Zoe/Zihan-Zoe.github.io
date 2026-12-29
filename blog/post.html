@@ -330,6 +330,48 @@
 
   .katex { color: var(--ink); }
 
+  /* Comments (Giscus) */
+  .comments-section {
+    margin-top: 52px;
+    padding: 28px 26px 24px;
+    border-radius: 18px;
+    background: rgba(30, 27, 58, 0.56);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .comments-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .comments-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .comments-title img {
+    height: 17px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 0 6px rgba(191, 167, 255, 0.5));
+  }
+  .comments-sub {
+    font-size: 12.8px;
+    color: var(--muted-dim);
+  }
+  .giscus, .giscus-frame {
+    width: 100%;
+  }
+
   footer.site-footer {
     border-top: 1px solid var(--border);
     background: var(--bg-deep);
@@ -392,6 +434,18 @@
 <article class="article-wrap">
   <div class="post-header" id="post-header"></div>
   <div class="prose" id="post-body"></div>
+  <section class="comments-section" id="comments-section" hidden>
+    <div class="comments-head">
+      <h2 class="comments-title">
+        <img src="../assets/butterfly-logo-light.png?v=2" alt="">
+        <span class="lang-en">Comments &amp; Discussion</span>
+        <span class="lang-zh">评论与讨论</span>
+      </h2>
+      <span class="comments-sub lang-en">Powered by GitHub Discussions</span>
+      <span class="comments-sub lang-zh">基于 GitHub Discussions · 支持登录评论与点赞</span>
+    </div>
+    <div id="giscus-mount"></div>
+  </section>
 </article>
 
 <footer class="site-footer">
@@ -415,8 +469,49 @@
     var langButtons = document.querySelectorAll('[data-set-lang]');
     var headerEl = document.getElementById('post-header');
     var bodyEl = document.getElementById('post-body');
+    var commentsSection = document.getElementById('comments-section');
+    var giscusMount = document.getElementById('giscus-mount');
     var slug = new URLSearchParams(window.location.search).get('slug') || '';
     var meta = null;
+    var giscusLoaded = false;
+
+    function giscusLang(lang) {
+      return lang === 'zh' ? 'zh-CN' : 'en';
+    }
+
+    function mountOrSyncGiscus(lang) {
+      if (!commentsSection || !giscusMount || !slug || !/^[a-zA-Z0-9_-]+$/.test(slug)) return;
+      commentsSection.hidden = false;
+      if (!giscusLoaded) {
+        giscusLoaded = true;
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.setAttribute('data-repo', 'Zihan-Zoe/Zihan-Zoe.github.io');
+        s.setAttribute('data-repo-id', 'R_kgDOV2OxRw');
+        s.setAttribute('data-category', 'Announcements');
+        s.setAttribute('data-category-id', 'DIC_kwDOV2OxR84DOqHb');
+        s.setAttribute('data-mapping', 'specific');
+        s.setAttribute('data-term', 'blog:' + slug);
+        s.setAttribute('data-strict', '1');
+        s.setAttribute('data-reactions-enabled', '1');
+        s.setAttribute('data-emit-metadata', '0');
+        s.setAttribute('data-input-position', 'top');
+        s.setAttribute('data-theme', 'transparent_dark');
+        s.setAttribute('data-lang', giscusLang(lang));
+        s.setAttribute('data-loading', 'lazy');
+        giscusMount.appendChild(s);
+        return;
+      }
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { lang: giscusLang(lang), theme: 'transparent_dark' } } },
+          'https://giscus.app'
+        );
+      }
+    }
 
     var catLabels = {
       'world-models': { en: 'World Models & AI', zh: '世界模型与物理智能' },
@@ -558,6 +653,7 @@
         try { localStorage.setItem('zihan-site-lang', safe); } catch (e) {}
       }
       renderArticle();
+      mountOrSyncGiscus(safe);
     }
 
     langButtons.forEach(function (btn) {
