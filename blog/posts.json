@@ -1,5 +1,40 @@
 [
   {
+    "slug": "sigreg-tworoom-folding",
+    "date": "2026-12-29",
+    "category": "world-models",
+    "readingTime": {
+      "en": "6 min read",
+      "zh": "约 6 分钟阅读"
+    },
+    "title": {
+      "en": "Why Did Adding SIGReg Fold TwoRoom Through the Wall?",
+      "zh": "加了 SIGReg，TwoRoom 为什么被折穿了？"
+    },
+    "subtitle": {
+      "en": "Debugging a world model whose probe looked fine but whose planning failed, and why short training windows hid the problem",
+      "zh": "一次“探针分数很好、规划却失败”的排查，以及为什么短窗口让我们一开始没发现问题"
+    },
+    "summary": {
+      "en": "With SIGReg, a linear probe still reads position at R² 0.947, yet planning on TwoRoom drops from 92% to 54%. Drawing the latent space shows rooms folded across the wall, but the real casualty is inverse dynamics (R² 0.04 vs 0.68). The failure only appears when training on full trajectories, not on short windows.",
+      "zh": "加了 SIGReg 后，线性探针读位置的 R² 仍有 0.947，TwoRoom 规划成功率却从 92% 掉到 54%。把隐空间画出来，能看到墙两边被折到一起，但真正坏掉的是逆动力学（R² 0.04 对 0.68）。而且这个问题只在整条轨迹训练时出现，短窗口下看不出来。"
+    },
+    "tags": {
+      "en": [
+        "World Models",
+        "Representation Collapse",
+        "SIGReg",
+        "WAE"
+      ],
+      "zh": [
+        "世界模型",
+        "表征塌缩",
+        "SIGReg",
+        "WAE"
+      ]
+    }
+  },
+  {
     "slug": "physwall-skydive-real-time-physics",
     "date": "2026-12-29",
     "category": "world-models",
