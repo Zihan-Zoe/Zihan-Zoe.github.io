@@ -68,6 +68,8 @@ On the Norman 2019 Perturb-seq data (110k K562 cells), WAE uses frozen ESM2 prot
 - On macaque Area 2 reaching, position R² is 0.300 higher than CEBRA's. On Allen V1 two-photon calcium imaging, WAE also exceeds CEBRA.
 - The same model also forecasts neural activity (R² 0.729), retrodicts it (0.738), and fills in motion artifacts (0.815).
 
+![Top: 3D hippocampal manifold on held-out rat CA1 data; WAE (R² 0.93) separates rightward (warm) and leftward (cool) runs into two clean branches, ahead of raw PCA (0.59) and official CEBRA-Behavior (0.83). Bottom: forward forecast, past retrodiction, and gap infilling on macaque Area 2](assets/wae_neuroscience.png)
+
 ### 4. Global weather: the sun is the best anchor
 
 Solar insolation can be computed exactly from astronomy, which makes it an ideal external intervention.
