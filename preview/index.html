@@ -262,12 +262,14 @@
     gap: 9px;
     padding: 5px 14px 5px 11px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #F8F4FF 0%, #E8DEFF 100%);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 4px 18px rgba(191, 167, 255, 0.28);
+    background: rgba(20, 17, 45, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(191, 167, 255, 0.36);
+    box-shadow: 0 4px 16px rgba(8, 6, 22, 0.35);
     font-size: 12.5px;
     font-weight: 600;
-    color: #2B1D69;
+    color: var(--cream);
     letter-spacing: 0.02em;
     margin-bottom: 18px;
   }
@@ -275,6 +277,7 @@
     height: 16px;
     width: auto;
     display: block;
+    filter: drop-shadow(0 0 6px rgba(191, 167, 255, 0.5));
   }
   .hero h1 {
     font-family: 'Poppins', 'Noto Sans SC', sans-serif;
@@ -725,7 +728,7 @@
 <header class="site-header">
   <div class="container nav-inner">
     <a class="brand" href="#top">
-      <img src="../assets/butterfly-logo-light.png" alt="Zihan Jin butterfly logo">
+      <img src="../assets/butterfly-logo-light.png?v=2" alt="Zihan Jin butterfly logo">
       <span>Zihan Jin</span>
       <span class="brand-tag lang-en">AI × Brain</span>
       <span class="brand-tag lang-zh">AI × 脑科学</span>
@@ -775,7 +778,7 @@
     <div class="hero">
       <div class="hero-copy">
         <div class="eyebrow">
-          <img src="../assets/butterfly-logo.png" alt="">
+          <img src="../assets/butterfly-logo-light.png?v=2" alt="">
           <span class="lang-en">AI × Brain · University of Southern California</span>
           <span class="lang-zh">AI × 脑科学 · 南加州大学 (USC)</span>
         </div>
@@ -866,7 +869,7 @@
   <section id="research" class="block">
     <div class="section-head">
       <h2 class="section-title">
-        <img src="../assets/butterfly-logo-light.png" alt="">
+        <img src="../assets/butterfly-logo-light.png?v=2" alt="">
         <span class="lang-en">Research Focus</span>
         <span class="lang-zh">研究方向</span>
       </h2>
@@ -914,7 +917,7 @@
   <section id="projects" class="block">
     <div class="section-head">
       <h2 class="section-title">
-        <img src="../assets/butterfly-logo-light.png" alt="">
+        <img src="../assets/butterfly-logo-light.png?v=2" alt="">
         <span class="lang-en">Live Project Pages &amp; Talks</span>
         <span class="lang-zh">在线项目页与演讲</span>
       </h2>
@@ -997,7 +1000,7 @@
     <div class="connect-banner">
       <div class="connect-copy">
         <h2>
-          <img src="../assets/butterfly-logo-light.png" alt="">
+          <img src="../assets/butterfly-logo-light.png?v=2" alt="">
           <span class="lang-en">Connect &amp; Collaborations</span>
           <span class="lang-zh">交流与合作</span>
         </h2>
@@ -1033,7 +1036,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <img src="../assets/butterfly-logo-light.png" alt="Butterfly logo">
+      <img src="../assets/butterfly-logo-light.png?v=2" alt="Butterfly logo">
       <span class="lang-en"><strong>Zihan Jin</strong> · AI × Brain · © 2026</span>
       <span class="lang-zh"><strong>Zihan Jin</strong> · AI × 脑科学 · © 2026</span>
     </div>
