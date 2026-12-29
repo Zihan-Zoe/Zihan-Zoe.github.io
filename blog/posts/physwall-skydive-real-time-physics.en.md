@@ -85,7 +85,7 @@ If this post or PhysWall-Bench is useful to you, please cite:
 
 ```bibtex
 @misc{jin2026vajp,
-  title={{VAJP}: A Masked Video-Action {JEPA} for Millisecond Control and Physical Adaptation},
+  title={ {VAJP}: A Masked Video-Action {JEPA} for Millisecond Control and Physical Adaptation},
   author={Zihan Jin and Dongze Ye and Shawn Li and Yuehan Qin and Defu Cao and Yue Zhao},
   year={2026},
   eprint={2612.29977},
