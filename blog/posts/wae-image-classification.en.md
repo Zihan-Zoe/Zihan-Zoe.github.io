@@ -74,6 +74,8 @@ To rule out differences in architecture, we trained 7 versions on **the same 0.8
 | LeWM (official) | forward prediction only + SIGReg | 64.9% | 40.0% |
 | Random encoder | no training | 65.8% | 43.5% |
 
+![Controlled 7-model causal ablation on LIBERO-Spatial and PhysClass (including official LeWM)](assets/fig_emergent_visual_classification.png)
+
 What this shows:
 
 1. **The actions have to be real.** Removing or shuffling them costs about 21 points on interaction phase, and hidden physics falls to 30–42%, below an untrained random encoder (43.5%). What the model learns comes from the correspondence between actions and frames.
