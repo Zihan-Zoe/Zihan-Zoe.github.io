@@ -95,16 +95,16 @@ If all five fields can be written in the same $(z_t, a_t)$ grammar, can one mode
 - It is 3.7× smaller in total than five separate models.
 - It shows positive transfer on virtual cells and noisy neural dynamics.
 - The subspaces shared across fields overlap 4.6–5.0× more than a random baseline.
-- With the core 100% frozen and one field held out, training only a small head improves unseen inverse problems by up to 9.6×.
+- With the core 100% frozen and one field held out, training only a small head improves unseen inverse problems by up to 9.6× over an equally frozen random core, which shows the core stores structure that can be reused across fields.
 
 ![Omni-WAE: one core vs. five separate models, frozen-core leave-one-domain-out transfer, the boundary on exact differential laws, and the cross-domain shared subspace](assets/wae_omni.png)
 
 ## Limitations
 
 - **It needs a measurable external intervention.** For a system that can only be observed passively, with no recorded driving signal, WAE has no anchor.
-- **The frozen core has a boundary.** On tasks that require exact differential laws, the frozen Omni-WAE core transfers poorly (panel c above).
+- **The frozen core has a boundary.** With the core frozen and only small adapters trained, neuroscience and virtual cells transfer well; but on tasks that require exact physical equations (fluid forward prediction, F = ma), the frozen core falls clearly behind training from scratch, and on F = ma it learns nothing at all (panel c above). These tasks need the core to be unfrozen and trained.
 - **On fluids it ties rather than wins.** The advantage is one model doing forward, backward, and inverse prediction.
-- **The weather resolution is coarse** (5.625°), far from operational forecasting.
+- **The weather experiments use a low-resolution setting** (5.625°, about 600 km per cell, the same test setting as ClimaX and ClimODE). Operational forecasts and leading AI weather models work at resolutions more than ten times finer, and whether WAE scales to them has not been tested.
 - **Code is not yet released**; the numbers in this post come from the preview on the project page.
 
 ## Closing
